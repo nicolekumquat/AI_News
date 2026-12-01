@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Daily Digest - 2026-12-01</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --border: #2a2d3a;
+    --text: #e1e4ed;
+    --text-dim: #8b8fa3;
+    --accent: #6c8cff;
+    --accent-glow: #4a6bff;
+    --number: #3d4260;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont,
+                 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header .logo {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  header h1 {
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+
+  header .subtitle {
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  .cache-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text-dim);
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+
+  /* ── Articles ── */
+  article {
+    display: flex;
+    gap: 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  article:last-child {
+    border-bottom: none;
+  }
+
+  .article-number {
+    flex-shrink: 0;
+    width: 32px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--number);
+    padding-top: 2px;
+    text-align: right;
+  }
+
+  .article-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .article-content h2 {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .article-content h2 a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .article-content h2 a:hover {
+    color: var(--accent);
+  }
+
+  .meta {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  .source {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .summary {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .summary a, .expanded-body a {
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .summary a:hover, .expanded-body a:hover {
+    text-decoration: underline;
+  }
+
+  .summary ul, .expanded-body ul {
+    margin: 8px 0;
+    padding-left: 20px;
+  }
+
+  .summary li, .expanded-body li {
+    margin-bottom: 4px;
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--text-dim);
+    padding: 60px 0;
+    font-size: 16px;
+  }
+
+  /* ── Expand accordion ── */
+  .expand-content {
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .expand-content summary {
+    cursor: pointer;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--accent);
+    background: var(--surface);
+    user-select: none;
+    list-style: none;
+  }
+
+  .expand-content summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .expand-content summary::before {
+    content: '▶ ';
+    font-size: 10px;
+    margin-right: 6px;
+    display: inline-block;
+    transition: transform 0.15s;
+  }
+
+  .expand-content[open] summary::before {
+    transform: rotate(90deg);
+  }
+
+  .expanded-body {
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-dim);
+    background: var(--bg);
+  }
+
+  .expanded-body p {
+    margin-bottom: 10px;
+  }
+
+  .expanded-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  footer .stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 8px;
+  }
+
+  footer .stats span {
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo">AI Daily Digest</div>
+    <h1>2026-12-01</h1>
+    <div class="subtitle">15 curated articles &middot; 18 of 21 sources</div>
+  </header>
+
+  <main>
+      <article>
+        <div class="article-number">1</div>
+        <div class="article-content">
+          <h2><a href="https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/" target="_blank">🔬 Your Brain Is Not RAM: Your Personality Is In the Wetware — Viren Jain, Google Research</a></h2>
+          <div class="meta">
+            <span class="source">latent-space</span>
+            <span class="date">Nov 30, 2026 &middot; 18:51 UTC</span>
+          </div>
+          <p class="summary"><span>A map of a fly brain went viral as a brain upload.</span> <span>What did Google Research and its collaborators actually build, and what would it take to turn that wiring diagram into a simulation that can predict behavior? Enquire about sponsoring this slot.</span> <span>business@latent.space → Chapters 0:00 Cold open 0:54 The viral fly brain 5:58 How a fly brain is mapped 13:35 What the map reveals 25:07 What a synapse tells you 30:06 Expansion microscopy 33:53 Neuroglancer demo 40:14 Scaling from flies to mice 46:29 What brain maps could be used for 54:01 Tracking activity in a zebrafish 1:00:56 Modeling individual neurons 1:08:50 What a mouse connectome could unlock 1:15:32 Brain uploading and the limits of simulation Further reading Google Research’s male fruit fly connectome Google Research’s neural mapping work and the H01 human tissue dataset Thanks for reading Stay a little ahead of the curve.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>A map of a fly brain went viral as a brain upload. What did Google Research and its collaborators actually build, and what would it take to turn that wiring diagram into a simulation that can predict behavior? On Latent Space AI for Science, RJ Honicky and Brandon Anderson ask Google Research scientist Viren Jain how his team maps neurons and synapses, then puts those maps to work. From eight-nanometer layers of fly brain to a searchable wiring diagram Why reconstructing a brain takes machine learning and human proofreading How flies turn head direction into a flight path What wiring diagrams can reveal about synapses and neurotransmitters Expanding tissue to see molecular details with light microscopy Browsing petabytes of brain imagery with Neuroglancer What zebrafish activity recordings can tell us about the limits of a connectome What a mouse brain map could reveal about how drugs act on neural circuits What it would take to test a brain simulation Sponsored Your sponsor ad here Reach the AI engineers building what comes next. Latent Space is read by the people shipping agents, models and infrastructure. Enquire about sponsoring this slot. business@latent.space → Chapters 0:00 Cold open 0:54 The viral fly brain 5:58 How a fly brain is mapped 13:35 What the map reveals 25:07 What a synapse tells you 30:06 Expansion microscopy 33:53 Neuroglancer demo 40:14 Scaling from flies to mice 46:29 What brain maps could be used for 54:01 Tracking activity in a zebrafish 1:00:56 Modeling individual neurons 1:08:50 What a mouse connectome could unlock 1:15:32 Brain uploading and the limits of simulation Further reading Google Research’s male fruit fly connectome Google Research’s neural mapping work and the H01 human tissue dataset Thanks for reading Stay a little ahead of the curve. Fresh ideas, original reporting, and deep conversations in your inbox. Subscribe to Latent Space</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">2</div>
+        <div class="article-content">
+          <h2><a href="https://www.lennysnewsletter.com/p/my-ai-video-stack-5-workflows-with" target="_blank">My AI video stack: 5 workflows with Gemini 4 Neon and Claude Opus 5.5</a></h2>
+          <div class="meta">
+            <span class="source">lennys-newsletter</span>
+            <span class="date">Nov 30, 2026 &middot; 13:04 UTC</span>
+          </div>
+          <p class="summary"><span>t Use case 2: Changelog to music video Use case 3: Blog post to podcast Use case 4: My kid’s phonics video Use case 5: Custom AI beauty filter Wrap-up: Go get creative<ul><li>Antigravity (Google): <a href="https://antigravity.google/" target="_blank" rel="noopener">https://antigravity.google/</a></li><li>Gemini 4 Neon (Google DeepMind): <a href="https://deepmind.google/models/model-cards/gemini-4-neon/" target="_blank" rel="noopener">https://deepmind.google/models/model-cards/gemini-4-neon/</a></li><li>Claude Opus 5.5 (Anthropic): <a href="https://www.anthropic.com/claude-opus-5-5" target="_blank" rel="noopener">https://www.anthropic.com/claude-opus-5-5</a></li><li>Claude Fable 5.2 (Anthropic): <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener">https://www.anthropic.com/claude-fable-and-mythos-5-2</a></li><li>GPT-6.2 Astra (OpenAI): <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/" target="_blank" rel="noopener">https://openai.com/index/introducing-gpt-6-2-astra-sol/</a></li><li>Codex (OpenAI): <a href="https://openai.com/codex/" target="_blank" rel="noopener">https://openai.com/codex/</a></li><li>HyperFrames (HeyGen): <a href="https://hyperframes.heygen.com/" target="_blank" rel="noopener">https://hyperframes.heygen.com/</a></li><li>Suno: <a href="https://suno.com/" target="_blank" rel="noopener">https://suno.com/</a></li><li>ElevenLabs: <a href="https://elevenlabs.io/" target="_blank" rel="noopener">https://elevenlabs.io/</a></li><li>Riverside MCP: <a href="https://riverside.com/mcp" target="_blank" rel="noopener">https://riverside.com/mcp</a></li><li>Kit: <a href="https://kit.com/" target="_blank" rel="noopener">https://kit.com/</a></li><li>Figma: <a href="https://www.figma.com/" target="_blank" rel="noopener">https://www.figma.com/</a></li><li>CapCut: <a href="https://www.capcut.com/" target="_blank" rel="noopener">https://www.capcut.com/</a></li><li>Grok Bot: <a href="https://x.ai/bot" target="_blank" rel="noopener">https://x.ai/bot</a> Other</li><li>Brooke Lacey episode (How I AI): <a href="https://www.lennysnewsletter.com/p/claude-cuts-my-tiktok-how-this-creator" target="_blank" rel="noopener">https://www.lennysnewsletter.com/p/claude-cuts-my-tiktok-how-this-creator</a></li><li>Jamey Gannon episode (How I AI): <a href="https://www.lennysnewsletter.com/p/mastering-midjourney-how-to-create" target="_blank" rel="noopener">https://www.lennysnewsletter.com/p/mastering-midjourney-how-to-create</a></li><li>Gemini 4 Neon model benchmark episode (How I AI): <a href="https://www.lennysnewsletter.com/p/gemini-4-neon-beat-gpt-62-and-claude" target="_blank" rel="noopener">https://www.lennysnewsletter.com/p/gemini-4-neon-beat-gpt-62-and-claude</a></li><li>cxo.dev: <a href="https://www.cxo.dev/" target="_blank" rel="noopener">https://www.cxo.dev/</a></li></ul></span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">3</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/business/customer-stories/netomi-2026" target="_blank">Netomi unlocks the agentic web for the enterprise</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Nov 30, 2026 &middot; 08:00 UTC</span>
+          </div>
+          <p class="summary"><span>November 30, 2026 Startup Netomi unlocks the agentic web for the enterprise Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as each customer explores it.</span> <span>Responding to customer signals in real time Netomi’s first breakthrough is its stream-based AI architecture.</span> <span>Netomi offers enterprises a blueprint for exercising collective judgment and acting on it across millions of customer relationships in real time.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>November 30, 2026 Startup Netomi unlocks the agentic web for the enterprise Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as each customer explores it. Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API For global enterprises, serving millions of customers has required a division of labor. Marketing, commerce, and service each own part of the relationship and measure success against their goals. When enterprises first used AI to interact with customers, they gave it a familiar role in that structure: the chatbot became a support agent. An enterprise can convene specialists across the business to recognize when pursuing one team’s goals for a customer could harm the broader relationship. However, exercising that collective judgment for millions of customers exceeds the capacity of human teams. Building on its work to scale agentic systems for global enterprises , Netomi set out to bring that judgment to every customer relationship, using frontier reasoning to weigh trade-offs and act in real time. Netomi ⁠ (opens in a new window) saw websites and apps as the most consequential place to apply that judgment. Yet existing tools required digital teams to design customer journeys in advance: the paths customers could take, how products and services appeared, and where basic personalization rules could be applied. Those decisions multiply with every customer circumstance teams must anticipate. Attempting to leverage frontier intelligence to shape digital experiences posed technical challenges. Netomi needed to develop a system for reasoning across the whole experience as customers explored, quickly enough to shape what appears in real time and at a cost enterprises could sustain across billions of visits. This work led Netomi to build its Agentic Digital Experience (ADX) Studio using OpenAI models. “Netomi’s ambition with OpenAI is to enable enterprise superintelligence, where the collective judgment of a business shapes the entire customer relationship.” —Puneet Mehta, Founder and CEO, Netomi Bringing OpenAI’s frontier intelligence to a brand’s digital world Netomi’s vision is for a brand’s prebuilt pages to become a digital world that takes shape as visitors navigate. Netomi developed ADX Studio to bring that vision to global enterprises’ digital experiences. It combines three technical breakthroughs developed by Netomi: stream-based agentic systems, graph-structured digital world models, and primed reasoning. “Frontier AI opens the possibility of transforming the entire relationship between a company and its customers. Intelligence that once responded at isolated moments can now shape the experience continuously,” said Nikunj Handa, Head of Product, OpenAI API. He adds, “Netomi’s technical breakthroughs now make it possible for enterprises to bring OpenAI’s frontier intelligence to their whole digital experience within the constraints of the web.” Giving enterprises control over their customers’ digital experience ADX Studio lets enterprises operate their entire digital presence as one intelligent system, continuously adapting to each customer under the brand’s direction. During a visit, Netomi ingests signals from customer data, in-session behavior, and real-world conditions. These can include purchase history, dwell time, and changes in product availability. In moments of ambiguity, Netomi can surface inline conversational elements called “micro-elicits” for explicit feedback. Netomi reasons across those signals in light of enterprise objectives, drawing on approved assets to render the best experience within the brand’s policies. As customers weigh products, Netomi can assemble a side-by-side comparison, give greater prominence to the attributes they keep exploring, and de-emphasize information they repeatedly pass over. Multi-objective optimization weighs each decision’s expected impact across business functions. To grow customer lifetime value, Netomi weighs a promotion’s potential for repeat purchases against the risk of higher returns when deciding who sees it. Through Cortex, Netomi’s AI interface, teams use natural language to investigate performance, request changes, and explore recommended improvements. Observability and analytics show how the experience adapted and how customers responded. Experience Simulator tests changes before deployment, comparing how experiences adapt to synthetic audiences with different histories, goals, and circumstances. Teams can use results to refine changes and plan live experiments. Responding to customer signals in real time Netomi’s first breakthrough is its stream-based AI architecture. Turn-based AI is task-oriented. Customer messages and system responses unfold in a linear sequence of turns. A digital experience, however, is a multidimensional environment. Every element occupies a position in space, relative to every other element. A change in the prominence, placement, or behavior of one element reshapes how the customer perceives and interacts with the experience as a whole. To account for these interdependencies, Netomi developed a stream-based AI architecture that responds to a continuous flow of interaction and situational events. As a customer explores, the runtime tracks which elements are visible, how they are arranged, and how the customer interacts with them. That evolving view allows the runtime to apply prepared reasoning and use OpenAI models for deeper reasoning. Netomi uses that understanding to decide whether and how to adapt content, offers, and layout together, guided by the customer’s evolving circumstances and the enterprise’s objectives. Preparing brand context for live reasoning That architecture draws on Netomi’s second breakthrough: a graph-structured digital world model. The model represents a brand’s digital presence, with products, content assets, policies, and actions as distinct nodes. It can span millions of nodes and tens of millions of connections, capturing which content describes each product, which actions customers can take, and which policies govern them. Netomi’s third breakthrough, primed reasoning, builds on that model. Before a customer arrives, Netomi uses OpenAI models to reason through how the brand’s products, content, policies, and actions fit together, storing those conclusions in the digital world model. During a visit, the runtime applies prior reasoning as signals arrive and focuses live reasoning on what has changed. A background layer tracks changing conditions and checks for new information when a decision depends on it. Puneet Mehta, founder of Netomi, said: “Waymo maps the city before the customer’s first ride. We map the brand’s digital presence before the customer’s first visit.” A self-driving car maps roads and traffic rules before a trip, then responds to live signals such as a pedestrian entering a crosswalk. Netomi works similarly: for example, it can map a beauty brand’s lipstick shades, holiday content, and pickup policies before a shopper visits. During the visit, the signals include New Year’s Eve being three days away, the shopper’s saved p for matte finishes, and the shopper viewing two red lipsticks. Netomi combines those signals with its prepared understanding of the brand to feature a red-lip holiday look and prioritize matte shades available for delivery or pickup before the holiday. Bringing voice and interactive elements to websites and apps Alongside this reasoning architecture, ADX Studio uses GPT‑Live to support spoken exchanges directly within a brand’s digital experience. OpenAI’s Intelligent UI can render interactive elements so customers can evaluate options and make selections within the page as Netomi adapts the broader experience. Netomi envisions recommending new interface elements that reflect a brand’s values, voice, and visual identity. Over time, enterprises could authorize real-time generation and rendering within the same brand policies and runtime controls, without advance review. A blueprint for the agentic web With these breakthroughs, Netomi brings OpenAI’s intelligence to entire digital experiences within the web’s latency and cost constraints. Netomi offers enterprises a blueprint for exercising collective judgment and acting on it across millions of customer relationships in real time. OpenAI &lt;3 startups Join the community Start building (opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Keep reading View all Richpanel helps companies automate 50% of support in 30 days Startup Nov 23, 2026 Gondola doubles revenue as its team builds more with Codex Startup Nov 12, 2026 Cogent and OpenAI build cyber defense factories for enterprises Startup Nov 10, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">4</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/business/customer-stories/smart-biz-it-dots" target="_blank">Smart Biz iT builds a cyber coach for small businesses with dots</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Nov 30, 2026 &middot; 00:00 UTC</span>
+          </div>
+          <p class="summary"><span>November 30, 2026 Smart Biz iT builds a cyber coach for small businesses with dots Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.</span> <span>At Detroit-based ⁠ (opens in a new window) Smart Biz iT ⁠ (opens in a new window) , his team helps startups and small businesses protect their data and prepare for security reviews.</span> <span>Shawn uses his dot, which he named Alfred, as a chief of staff to help manage client work and SecuriNav development.</span> <span>“My dot filters out the noise and brings me the things that actually need my attention.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>November 30, 2026 Smart Biz iT builds a cyber coach for small businesses with dots Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav. Contact sales Company size: SMB Region: North America Industry: Services Products: ChatGPT Shawn Thornton is building a cybersecurity product while running the services business behind it. At Detroit-based ⁠ (opens in a new window) Smart Biz iT ⁠ (opens in a new window) , his team helps startups and small businesses protect their data and prepare for security reviews. Now they’re turning that expertise into SecuriNav ⁠ (opens in a new window) , their cyber coach that gives business owners a prioritized security plan. Shawn uses his dot, which he named Alfred, as a chief of staff to help manage client work and SecuriNav development. “My dot filters out the noise and brings me the things that actually need my attention. I still make the calls, but I get to spend more of my time with clients and on the product decisions that need me.” —Shawn Thornton, founder and CEO, Smart Biz iT Using dots for client work and product development Shawn says the team uses ChatGPT for client work, including security architecture, reviewing security controls and evidence, troubleshooting, and planning fixes. Before dots, Shawn was often jumping between AI chats, tracking progress, and carrying information from one conversation to the next. Keeping work moving required too much manual work. Now Shawn uses his dot to sort incoming requests, organize his schedule, keep track of follow-ups, and coordinate SecuriNav product development. “I really love that my busy business-owner brain can dump things on my dot as they come to mind, and it can work on several things at once without me having to manage every separate chat.” —Shawn Thornton, CEO and founder, Smart Biz iT Shawn still sets the priorities and makes the decisions. Alfred makes it easier by gathering information and bringing back what’s ready for review or needs Shawn’s judgment. He says, “I don’t have to keep checking five places to know what needs a decision or a follow-up.” For example, Shawn asked Alfred to gather evidence for an internal security review. Alfred opened a separate task and came back with a clear summary of what it could verify and what still needed a human check. Shawn didn’t have to follow another chat or piece together the results himself. While the team was getting SecuriNav ready for launch, Alfred noticed that the payment flow assumed customers already had an account. A first-time customer couldn’t get all the way from signing up to paying. Alfred caught the bug before launch, giving the team a chance to fix the payment flow before new customers encountered it. “ChatGPT Business Premium and our dots made it easier for our small team to get SecuriNav to beta,” said Shawn. “They helped us shape the product, coordinate the work, and review what we built.” Turning cybersecurity expertise into a plan owners can follow Smart Biz iT asks clients practical questions like, “If someone got into your business email tomorrow, would you know what to do first?” Alfred helped turn those questions into a short checkup and a plan a business owner can actually work through. Most small businesses don’t have a security team to call. That’s why Smart Biz iT built SecuriNav, a cyber coach that helps owners decide what to tackle first and walks them through it in plain language. SecuriNav helps owners respond in the moment and handle the everyday work that makes security issues less likely, like securing email, removing access when someone leaves, or checking that backups actually work. Owners can work through one step at a time and come back to where they left off. What Smart Biz iT hopes to delegate to dots next Shawn hopes to build on his setup in the future with dots dedicated to engineering, marketing, and security architecture, coordinated through his chief-of-staff dot. He also imagines a dedicated dot for each client, with the context and guidelines for that account. Smart Biz iT’s larger mission is to put strong cybersecurity within reach of small businesses, so they can protect their customers, earn trust, and pursue bigger opportunities. SecuriNav is a step toward that ambition: making practical security guidance available to more founders without a security team of their own. For Shawn, helping small businesses succeed also connects to Detroit’s future: “I believe when small businesses thrive, Detroit thrives.” Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Keep reading How Intentful uses dots to make more time for growth Nov 24, 2026 Steuerrecht.com delivers faster legal analysis with ChatGPT Oct 27, 2025 Gondola doubles revenue as its team builds more with Codex Startup Nov 12, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">5</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/index/people-must-remain-in-control-of-the-future" target="_blank">People must remain in control of the future</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Nov 30, 2026 &middot; 00:00 UTC</span>
+          </div>
+          <p class="summary"><span>November 30, 2026 Company People must remain in control of the future By Sam Altman, Greg Brockman, and OpenAI Our core belief is that AI should maximize human empowerment and ensure that people remain in control of the future.</span> <span>This is both the reason to keep building AI and the reason to place limits on how capable superintelligence becomes relative to people.</span> <span>But as we look ahead to superintelligence, we must make deliberate choices about the kind of world we want to build.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>November 30, 2026 Company People must remain in control of the future By Sam Altman, Greg Brockman, and OpenAI Our core belief is that AI should maximize human empowerment and ensure that people remain in control of the future. This is both the reason to keep building AI and the reason to place limits on how capable superintelligence becomes relative to people. AI is already accelerating scientific discovery, enabling new businesses, helping us find treatments for diseases, and strengthening our national security—including our ability to defend against cyber threats. We believe it is imperative to continue building smarter AI. But as we look ahead to superintelligence, we must make deliberate choices about the kind of world we want to build. We must preserve individual agency, freedom, and humanity’s control over its own future. We look at AI development through three overlapping lenses: commercial, national, and human. From a commercial perspective, competition drives progress, gives people choice, and helps prevent a concentration of power. From a national perspective, countries have a growing stake in developing the most capable systems as vital to their security and competitiveness. And as we approach superintelligence, we have a shared interest in ensuring its responsible development. AI developers must continue to compete commercially and nationally while also working together to establish common standards for superintelligence. We believe in a competitive AI ecosystem in which many companies can succeed, rather than a race in which one company should emerge as the sole winner. We propose two principles for shaping such standards: First, there should be evolving limits on how smart superintelligence becomes relative to people. Even if we succeed in building perfectly aligned AI, something vastly beyond our understanding may also be beyond our control. These limits can evolve as confidence in safety, security, and alignment techniques increases and as human capabilities grow. Second, progress beyond successive capability thresholds should require demonstrating that sufficient safeguards are in place. Shared safety standards are essential to ensuring that progress can continue without putting those who exercise greater caution at a competitive disadvantage. These standards must be designed to accommodate different technical approaches, minimize opportunities for misuse by third parties, and promote consistent application, while recognizing that their interpretation will inevitably require some degree of judgment. We currently believe that perplexity —our closest approximation of model IQ—used alongside other evaluations offers the most promising basis for establishing shared standards based on capability thresholds. Because models have become increasingly difficult to monitor as they have grown more capable, we believe the criteria for proceeding beyond the first threshold should focus on monitorability. Ultimately, determining how far superintelligence should exceed human intelligence is one of the most consequential questions of our time, and one that society must answer. Increasingly, we find ourselves making consequential safety decisions without knowing whether other labs are operating according to comparable standards. For example, in September, we paused training and evaluation of our most capable models to undertake safety and security work, at a real competitive cost to OpenAI. That’s why shared standards are so important. We decided to publish our perplexity progress over time, despite its competitive sensitivity, as a concrete step to help establish a shared measure of AI progress. We would rather never build superintelligence than build it in a way that surrenders humanity’s control over its own future. This is a commitment every frontier lab should be willing to make. 2026 Author OpenAI Keep reading View all Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT Company Nov 18, 2026 Astra for Law leads in legal intelligence Company Nov 17, 2026 LVMH’s Media Division announces partnership with OpenAI Company Nov 16, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">6</div>
+        <div class="article-content">
+          <h2><a href="https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do" target="_blank">Coding is solved—now what do we do? | Simon Willison</a></h2>
+          <div class="meta">
+            <span class="source">lennys-newsletter</span>
+            <span class="date">Nov 29, 2026 &middot; 13:31 UTC</span>
+          </div>
+          <p class="summary"><span>eering intelligence for the AI era</span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">7</div>
+        <div class="article-content">
+          <h2><a href="https://www.lennysnewsletter.com/p/community-wisdom-getting-hired-for" target="_blank">🧠 Community Wisdom: Getting hired for a lower-level role, building product sense as an engineer, finding traction when a lower price isn’t enough, learning from agent traces, and more</a></h2>
+          <div class="meta">
+            <span class="source">lennys-newsletter</span>
+            <span class="date">Nov 28, 2026 &middot; 21:00 UTC</span>
+          </div>
+          <p class="summary"><span>Community wisdom 🧠 Community Wisdom: Getting hired for a lower-level role, building product sense as an engineer, finding traction when a lower price isn’t enough, learning from agent traces, and more Community Wisdom 307 Kiyani Nov 28, 2026 ∙ Paid 👋 Hello and welcome to this week’s edition of ✨ Community Wisdom ✨ a subscriber-only email, delivered every Saturday, highlighting the most helpful conversations in our members-only Slack community .</span> <span>This post is for paid subscribers Already a paid subscriber?</span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">8</div>
+        <div class="article-content">
+          <h2><a href="https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/" target="_blank">Inside the AI Training Data Market — Gabe Greenberg, G2i</a></h2>
+          <div class="meta">
+            <span class="source">latent-space</span>
+            <span class="date">Nov 27, 2026 &middot; 22:19 UTC</span>
+          </div>
+          <p class="summary"><span>A frontier lab can pay more for training data it gets to keep exclusive, or take a discount on data another lab can buy too.</span> <span>At AI Engineer CODE, G2i founder Gabe Greenberg tells swyx how labs make that decision, how small pilot orders turn into bigger engagements, and when it makes sense to build a data operation in-house.</span> <span>Enquire about sponsoring this slot.</span> <span>business@latent.space → G2i builds AI training data and reinforcement learning environments with senior engineers.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>A frontier lab can pay more for training data it gets to keep exclusive, or take a discount on data another lab can buy too. At AI Engineer CODE, G2i founder Gabe Greenberg tells swyx how labs make that decision, how small pilot orders turn into bigger engagements, and when it makes sense to build a data operation in-house. We also get into what the labs are buying. A good training task should sit just ahead of what a model can do today. Gabe explains how senior engineers design the task, choose the starting data, and build a verifier that can score the result. Thanks to G2i for co-organizing AI Engineer CODE 2026 and sponsoring this episode. Join us April 26–27 at AI Engineer Miami 2027 . How G2i went from $15M to a projected ~$100M without VC From 6,000-engineer training-data projects to staff-level specialists “If you make them too hard, they become evals” Why a frontier lab can spend a few million dollars just to pilot a data vendor What frontier labs mean when they ask for taste Why picking a data vendor is like picking a barber Why frontier labs sometimes buy the same datasets as their rivals Why idle GPUs push labs to buy training data off the shelf How average handling time (AHT) prices tasks that take a day or two weeks Could a dying startup sell its data? The next training-data markets in CAD, mechanical engineering, and chip design Sponsored Your sponsor ad here Reach the AI engineers building what comes next. Latent Space is read by the people shipping agents, models and infrastructure. Enquire about sponsoring this slot. business@latent.space → G2i builds AI training data and reinforcement learning environments with senior engineers. ORC is the multi-agent coding platform Gabe’s team uses internally. Recorded at AI Engineer CODE in San Francisco. Chapters 0:00 How hard should training tasks be? 0:15 What G2i sells to frontier labs 2:42 From human labels to expert engineering 5:19 From recruiting engineers to building training data 6:46 Tasks, seed data, and verifiers 8:04 How G2i screens engineers for agentic work 12:24 How frontier labs buy training data 16:24 How big is the market? 18:45 Shared data, exclusivity, and in-house teams 22:16 How labs budget and price training data 24:54 The market for raw company data 27:44 Where demand goes next 30:30 G2i and ORC Thanks for reading Stay a little ahead of the curve. Fresh ideas, original reporting, and deep conversations in your inbox. Subscribe to Latent Space</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">9</div>
+        <div class="article-content">
+          <h2><a href="https://latent.space/p/the_revolution_vs_the_renaissance_thariq_shihipar_openai/" target="_blank">The Revolution vs The Renaissance — Thariq Shihipar, OpenAI</a></h2>
+          <div class="meta">
+            <span class="source">latent-space</span>
+            <span class="date">Nov 25, 2026 &middot; 22:28 UTC</span>
+          </div>
+          <p class="summary"><span>AI can make software cheap enough to produce by the thousand and still give you more time to make one thing feel right.</span> <span>At AI Engineer CODE, Thariq Shihipar shows how those two futures can coexist.</span> <span>In his fighting game, he edits the size of a rock in the /human folder and immediately tries the throw.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>AI can make software cheap enough to produce by the thousand and still give you more time to make one thing feel right. At AI Engineer CODE, Thariq Shihipar shows how those two futures can coexist. In his fighting game, he edits the size of a rock in the /human folder and immediately tries the throw. He also built a Mac Dock that switched modes, used it, and realized he cared more about noticing when he got distracted. We get into what Thariq changed his mind about with coding agents, how a decision model can choose from actions a designer defines, and who gets to decide which experiments deserve the compute. Thariq announced his move to OpenAI after we recorded. Learn more at jira.dev . Sponsored Your sponsor ad here Reach the AI engineers building what comes next. Latent Space is read by the people shipping agents, models and infrastructure. Enquire about sponsoring this slot. business@latent.space → Thariq’s CODE key and reading edition The live /human rock-throw demo The original Dock demo and why he stopped using it Thariq’s earlier Latent Space interview on Claude Code Thariq’s OpenAI announcement Chapters 00:00 Cold open 00:23 Intro and Thariq’s move to OpenAI 03:03 Sponsor — Jira by Atlassian 03:22 Where agents surprised Thariq 06:47 The /human folder 09:07 Software as craft 11:11 Game balance 15:07 Ambition 19:06 Decision models 26:34 The land/water test 30:25 Personal software 37:46 Adoption 42:24 Autoresearch 48:29 Work people can see Thanks for reading Stay a little ahead of the curve. Fresh ideas, original reporting, and deep conversations in your inbox. Subscribe to Latent Space</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">10</div>
+        <div class="article-content">
+          <h2><a href="https://www.lennysnewsletter.com/p/gemini-4-neon-beat-gpt-62-and-claude" target="_blank">Gemini 4 Neon beat GPT-6.2 and Claude in my 25-task AI benchmark</a></h2>
+          <div class="meta">
+            <span class="source">lennys-newsletter</span>
+            <span class="date">Nov 25, 2026 &middot; 13:04 UTC</span>
+          </div>
+          <p class="summary"><span>insights, build with confidence Model release season is back The surprise winner How the How I AI bench works The overall leaderboard SVGs and the family newspaper Thumbnail benchmark Animated bots The animated storybook TL;DR on creative tasks Prototyping results Cost and speed tradeoffs The Annoyance Bench Final thoughts<ul><li>Gemini 4 Neon: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/</a></li><li>Gemini 4 Carbon: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/</a></li><li>GPT-6.2 Astra and Sol: <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/" target="_blank" rel="noopener">https://openai.com/index/introducing-gpt-6-2-astra-sol/</a></li><li>Claude Fable 5.2: <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener">https://www.anthropic.com/claude-fable-and-mythos-5-2</a></li><li>Claude Opus 5.5: <a href="https://www.anthropic.com/claude-opus-5-5" target="_blank" rel="noopener">https://www.anthropic.com/claude-opus-5-5</a></li><li>Claude Code: <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">https://claude.com/product/claude-code</a></li><li>Claude Projects: <a href="https://support.claude.com/en/articles/9517075-what-are-projects" target="_blank" rel="noopener">https://support.claude.com/en/articles/9517075-what-are-projects</a></li><li>Google Antigravity: <a href="https://antigravity.google/" target="_blank" rel="noopener">https://antigravity.google/</a></li><li>OpenAI Codex: <a href="https://openai.com/codex/" target="_blank" rel="noopener">https://openai.com/codex/</a></li><li>ElevenLabs: <a href="https://elevenlabs.io/" target="_blank" rel="noopener">https://elevenlabs.io/</a></li><li>Grok Bot: <a href="https://x.ai/news/introducing-grok-bot" target="_blank" rel="noopener">https://x.ai/news/introducing-grok-bot</a></li></ul></span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">11</div>
+        <div class="article-content">
+          <h2><a href="https://simonwillison.net/2026/Nov/24/llm-inflection-points/" target="_blank">Three LLM inflection points in twelve months</a></h2>
+          <div class="meta">
+            <span class="source">simon-willison</span>
+            <span class="date">Nov 24, 2026 &middot; 23:02 UTC</span>
+          </div>
+          <p class="summary"><span>Coding agents in November 2025 Today, November 24th 2026, is the one year anniversary of the release of Claude Opus 4.5 .</span> <span>I&#x27;d currently class Claude Fable 5, 5.1, 5.2 and Claude Opus 5.5 as Fable class (I think of Opus 5.5 as &quot;cheap Fable&quot;).</span> <span>Tags: game-design , my-talks , ai , generative-ai , llms , annotated-talks , coding-agents , claude-code , codex , claude-mythos-fable</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>I gave a keynote at the AI Engineer Code Summit a couple of weeks ago, constructed around the idea that there have been three significant inflection points in the abilities of LLMs and coding agents in the past twelve months. Here&#x27;s the video of the talk. In this post I&#x27;m going to pull out the major inflection point theme and interrogate it more deeply. Coding agents in November 2025 Today, November 24th 2026, is the one year anniversary of the release of Claude Opus 4.5 . With hindsight, this was a consequential model. In the Opus 4.5 announcement, Anthropic said: Testers noted that Claude Opus 4.5 handles ambiguity and reasons about tradeoffs without hand-holding. They told us that, when pointed at a complex, multi-system bug, Opus 4.5 figures out the fix. They said that tasks that were near-impossible for Sonnet 4.5 just a few weeks ago are now within reach. This held up. Claude Code was 9 months old at that point, having been introduced alongside Claude 3.7 Sonnet on February 24th, 2025. Opus 4.5 was the first model I had used with Claude Code where the default result was generally the right thing. I hadn&#x27;t been using Claude Code as a daily driver because it didn&#x27;t feel reliable enough - I had to correct it often enough that it didn&#x27;t feel like a clear accelerant. The new Opus changed that. For most of the coding problems I faced on a daily basis, Opus would get them right . It was clearly faster than working through the problems myself. Also in November, OpenAI released GPT-5.1 Instant, GPT-5.1 Thinking, GPT-5.1-Codex, and GPT-5.1-Codex-Max. These had a similar effect on their Codex coding agent: it became reliably useful for many of my coding tasks. The timing was convenient, because the December holidays were upon us. A lot of people, myself included, spent December tinkering with these new tools to see what they could do. By January we were ready to use them for our actual work. Fable class models in June/July We got our first hint of Claude Fable in April, when Anthropic announced Claude Mythos and said that it was too dangerous to release , due to its improved cybersecurity capabilities. Mythos was a model that could not just find security vulnerabilities, it could also figure out how to exploit them. In June we got to see how good that model was for ourselves, with the release of Claude Fable 5 - a defanged Mythos, that would solve most problems but would actively block you from using it for security work. After three glorious days... the US government took it away from us. Fable 5 was placed under export controls that effectively banned the model. We wouldn&#x27;t get it back until July 1st. For me, Fable was an inflection point because it introduced us to what I now think of as Fable class models . My definition of these: In June I wrote about how Claude Fable is relentlessly proactive , after I asked it to help fix a display glitch in Safari and it spun up its own pyobjc-framework-Quartz screenshot mechanism and a CORS-enabled localhost logging server to help resolve the bug. A more recent example of the power of Fable class models is my mysterious beep finder from a couple of weeks ago. I gave Opus 5.5 and then Fable 5.2 access to five WebAudio microphones in a room full of boxes and it was able to triangulate the source of an infuriating mysterious beep to within about 40cm. Give it a goal, give it the right tools, and watch it cook. I&#x27;d currently class Claude Fable 5, 5.1, 5.2 and Claude Opus 5.5 as Fable class (I think of Opus 5.5 as &quot;cheap Fable&quot;). GPT-6 Astra got there for me too, and I think the new Gemini 4 Neon may count as well. These now represent the baseline for what I expect from a frontier model. 3D modeling and game development in September/October Something interesting happened with frontier LLMs over just the past four months: they got really good at 3D modeling. Set them up with Blender or ask them to write Three.js code and they&#x27;ll produce credible models of almost anything you ask for. I first noticed this with Claude Fable 5, but it really kicked into gear with Opus 5.5, GPT-5.6 Sol, GPT-6 Astra, and most recently the Gemini 4 family. Here&#x27;s Gemini 4 Neon&#x27;s attempt at &quot;Make a three js animation where yonkers stands up as a big mech (cool stand up motion) and stomps around manhattan and queens and Brooklyn, use openstreetmap mapping data&quot;, for example. 3D spatial awareness is crucial if you want to use vision LLMs for robotics. I don&#x27;t know if 3D modeling capabilities are a side-effect of the labs focusing on that or vice-versa. Back in August I experimented with having Fable 5 build me a raccoon heist game . It had 3D graphics, looked like a game, and played really poorly. GPT-5.6 Sol Ultra did a much better job but the game itself was still pretty dull after the first 90 seconds of play. I was somewhat relieved that designing a game that was fun appeared to remain a uniquely human pursuit. I even used that in a talk in September to reassure people that us humans still had a role to play! Then, I tried telling Claude Opus 5.5 &quot;This game isn&#x27;t fun enough yet. Make it a LOT more fun.&quot; And it worked . My Battledrones Command &amp; Conquer-style RTS went from boring to deeply entertaining overnight, after Opus spent 12 hours playtesting new features and rebalancing the gameplay. Opus 5.5 was the first model I&#x27;d used that appeared to understand fun. I&#x27;ve since worked on several little game projects where prompts like &quot;Think hard about how to make sure it is both fun and beautiful&quot; produced results that kept me engaged for significant amounts of time. It&#x27;s good at 3D modeling, too. Here&#x27;s the &quot;Goliath&quot; mech from my Battledrones game, as seen in the model viewer debug tool: Opus 5.5 came out on September 22nd, 2026. I&#x27;ve been to two different conferences since then where people showed me game projects they&#x27;d been working on that really did feel like proper, worthwhile games. The indie games scene has descended into a full-blown culture war over AI-assisted programming. A lot of people are calling GTA VI the last pre-generative AI blockbuster . It feels like another inflection point to me. Is Fable 5.2 an inflection point too? I&#x27;m still trying to decide if Fable 5.2 represents a new inflection point, or just another incremental improvement. I&#x27;m getting so much done with that model right now! It seems to have taste that almost exactly matches my own. I have been burning through all sorts of gnarly problems that I&#x27;ve been thinking about (or procrastinating on) for several years now. The release notes for Datasette 1.0a42 , 1.0a43 , and 1.0a44 - plus LLM 0.37 , 0.37.1 , 0.37.2 , 0.37.3 , and 0.38 - all in the last three weeks , represent a flood of fixes, features and improvements. If this does represent an inflection point, the key feature seems to be that if you can imagine and then clearly describe a piece of software, Fable can build it . That&#x27;s a wild thing to say, but it matches my experience over the past few weeks. Software development has transformed beyond recognition in the last year. I don&#x27;t think I&#x27;ll ever go back to typing most of my code by hand. Tags: game-design , my-talks , ai , generative-ai , llms , annotated-talks , coding-agents , claude-code , codex , claude-mythos-fable</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">12</div>
+        <div class="article-content">
+          <h2><a href="https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-essay-challenge" target="_blank">The Pragmatic Engineer Essay Challenge: Category Winners (Part 1)</a></h2>
+          <div class="meta">
+            <span class="source">pragmatic-engineer</span>
+            <span class="date">Nov 24, 2026 &middot; 19:16 UTC</span>
+          </div>
+          <p class="summary"><span>The winner is ‘ An engineering manager’s crazy year ’ by Anton Zaides.</span> <span>Thoughtful reflections which conclude that while agents can (and do!) write the code, engineers need to understand it to stay in control of systems and shape them.</span> <span>In January, I asked: when AI writes almost all the code, what happens to software engineering?</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>To mark The Pragmatic Engineer’s fifth birthday in September, I launched an essay competition on the theme of how things have changed in building software since the emergence of AI models that are better than ever at coding. Engineers shared their experiences and observations, and a $10,000 grand cash prize for our favorite entry went to ‘ How software engineering changed: a tale of two eras ’ by Neil Kakkar. There were also six category winners who each won $2,500 in prizes, and in this article we’re happy to share excerpts from the winners and runners-up in three of those categories, also linking to 40 more articles. These essays by hands-on engineers and engineering leaders impressed us with their details of hard-earned experience, and are refreshingly honest and raw. Thanks to everyone who entered the competition and congratulations to the winners. Today, we check out essays on three different areas: What happens when AI writes all the code? How engineering practices have dramatically changed at startups and mid-sized tech companies in the twelve months since Opus 4.5 was released. The winner is ‘ An engineering manager’s crazy year ’ by Anton Zaides. Stories from solo builders. How one-person businesses and side projects that turn “AI-native” are building more, faster, and with higher quality. The winning essay is ‘ I’m a 100x engineer now! ’ by David Veszelovszki. Reflections on AI. What does this change mean for us human engineers? Thoughtful reflections which conclude that while agents can (and do!) write the code, engineers need to understand it to stay in control of systems and shape them. The winning piece is ‘ The new core skills: agentic engineering at Granola ’ by Jacob Bartlett. What happens when AI writes all the code? At the end of 2025, many of us in tech saw AI’s coding capability dramatically improve with Opus 4.5 and GPT-5.2, and the models suddenly become good enough to reliably write most of the code – and soon, almost all of it. In January, I asked: when AI writes almost all the code, what happens to software engineering? All the entries in this category covered the new challenges of AI generating the code, and how practices at many tech companies have adapted. Many writers compare a “before” and “after” with data on PR rates, revert rates, build times, and more. Winner: ‘An engineering manager’s crazy year’ Edited excerpt from the essay by Anton Zaides author of manager.dev , Engineering Manager at HoneyBook: “It’s June 2026; a nice, sunny day outside when I sit at my computer, looking at a 10k-line PR opened by my team’s great designer, and I want to die inside. It’s not a mock or a prototype; it’s code he wants to merge into production. Not only is it full of hacky solutions (not even talking about criminal useEffect abuses), it also has dummy data where backend calls were supposed to be. How the hell did I get here? Let’s back up a bit. I joined HoneyBook as an Engineering Manager in October 2025. It’s a 13-year-old startup (raised ~$500M), a management platform for business owners (think CRM+contracts+admin, etc.). I joined to lead an existing team of seven experienced engineers responsible for the financial products like managing business expenses, loans, etc. This past year has been a crazy ride, going in just a few months from classic engineering to pure vibe coding, ending with the launch of a real zero-to-one initiative at an established company. Code review collapse We split our work into three repositories: the shared ai-workflows codebase, our own backend repo, and a thin frontend layer called atlas-vibe. Each had a different code review approach: In AI-workflows, every PR was thoroughly reviewed by at least two people including the engineer who wrote the code. In atlas-vibe, there were barely any PRs. We vibe code on the frontend, slowly improving the skills in our repo, and reducing the amount of substandard code a bit. In the backend repo, we had optional code reviews. That’s an interesting one. Slowly, it became more and more tempting to just not ask for reviews. It’s addicting to just develop a feature and immediately have it in production. There’s no need to have an open end in your brain. But still, at that stage I didn’t accept an ‘I don’t know, Claude wrote it’ approach. Even if you don’t request a review from someone, it’s still your responsibility to read and understand it. You can’t let Claude make the decisions and ‘drive’ the work. Output rose like crazy: It took me a while to understand that the code review stage contains a lot of peer pressure. When you submit your code to someone, you feel responsible for understanding it better, and nobody likes getting tons of PR comments (senior engineers, least of all). But when you know that nobody will review it, it’s much easier to cut corners in your own understanding too. So, in the span of a couple of months, we dropped from two people reviewing and understanding the code, to zero! The result was what you’d expect: a buggy codebase full of duplications and non-optimal patterns. Hands-on engineering managers (without giving up on the people side) From last October until March this year, I averaged one PR a week. Currently, it’s 20+. But more importantly, the nature of those PRs has changed: in March-June, it was mainly small things and side features, but since then I’ve taken on some more serious work myself, and it keeps increasing: I know there’s a lot of hate for the demand to go back to being hands-on from EMs, and I really understand it: I believe that people need us more than ever, and EMs who code all day are usually much less effective managers. In May, when we started to work on MyCo, I felt I just had to understand what our new flow looked like, and what we can improve. I believe it’s almost impossible to do this from the outside. For example, a debate with my engineer about our reduced quality in which I couldn’t participate properly without seeing the output myself, and I experienced both the advantages and limitations of the new flow. As our careers change, I believe that to be a good EM there is absolutely no other way than to join the building activity. I strongly believe that today, I have found a balance that works for me. I got rid of a lot of tedious work, and I feel as “present” as a manager as always, but now 10x more productive in my hands-on work. On Tuesdays and Thursdays I work from home and there are no meetings, and I’m able to release multiple big features a day. I was able to ramp up my parallel sessions to around 6-8, from 2-3 to fix some bugs along the way.” Read the full essay by Anton, where he gets into how non-engineers started to ship production code, why the team ditched their home-grown agentic solution for Eve by Vercel, and what Anton thinks about the future of building with AI Read the full essay Runner-ups We really enjoyed these five runner-up essays in this category about the “before” and “after” of AI and how it has changed software engineering: Software engineers are becoming “machinists” who need to build their own tools: PostHog engineer Paul D’Ambra makes an interesting point in his essay: “Software engineers are turning into AI Engineers? No, we are turning into software machinists. Replacing handmade software with (increasingly) cheap, plentiful, machine-made software. Unlike tailors who handcraft each item, machinists build tooling and inspect samples and then produce in large numbers. Two predictions: continuous integration and review will change next we make tools for our workshop Okay, things have changed less for folks working on systems with critical safety requirements, or high performance systems where it is easy to cause an incident. But the majority of us now have a different job. It is no longer sufficient to pore over every line of code, following the practices of bespoke tailored software engineers. Now, we are software machinists.” Read the full essay for details on tooling PostHog built like their deep review agents, and further predictions on change coming to CI. Learning how to enjoy working with AI Kira Howe is a Staff Engineer at analytics company Seeq and has been in a situation many of us can relate to. In her own words : “At some point earlier this year, I realized I was not enjoying work the way I used to. I will admit that I was one of those software people who was very unimpressed by ChatGPT in the early days, and I found the hype and excitement around LLMs really insufferable back then. Once it became obvious that these tools were becoming essential to how I work and not going anywhere, I decided I had to either accept my AI-centric fate and learn how to use them well, or leave the industry . I’ve come to believe that being a software engineer but resisting the increasing spread of AI tooling and applications is futile, and a recipe for misery.” Read the full essay – titled ‘Enjoying software engineering in the age of AI’ – for details on how Kira came around to feeling good about working with AI, and how practices at her company for CI, observability, and tooling changed. Bootstrapped company becomes AI-native Marc-André Moreau is CTO at Devolutions, a bootstrapped Canadian company of 250 people that builds remote desktop management and IT operations software. He writes : “October 2025. Claude Sonnet 4.5 has just come out, and everyone at Devolutions is going through AI training from Mindstone. The message from the CEO is clear: we are taking all the necessary steps to make the company AI-native. Employees are offered a voluntary departure package if they don’t want to be a part of this new “Devolutions 2.0”. Those who stay need to be committed and go all-in on AI with the rest of us. Here is the story of the profound shift that happened at Devolutions, and how a major migration originally estimated at three years was completed in just one.” Read the full essay for data-driven details of a complex application with 1,500 screens, the internal hackathon that ended up producing 60 useful skills, and how the company’s AI spending grew to $2M per year. Sixteen things AI changed in 2026 Carlo Beschi is a Lead Agile Coach at Treatwell, which employs 700 staff, and he shared a long list of what’s changed because of AI at the company in his essay: Paying off tech debt: Doing a lot more migrations and upgrades, and breezing through them. Prototyping : everyone is prototyping – not with Figma, Lovable, or Google AI Studio, but with Claude Design The “80/20 rule:” This says that 80% of the work is easy to get done alone with AI, but people are needed for the final 20%. Roles are blurring: devs are working outside of their domains and PMs are writing more code Mourning the craft: many engineers are having a hard time accepting that AI is taking over what they love in their job: writing well-crafted code Read the full essay , ‘The Earth is not flat’, for all 16 changes. Writing code became cheaper, but everything else became harder Bruno Felix, CTO at the fully remote, 8-person AI visibility startup XEO360 writes : “The last year was one of the most intense periods of my career. We’re in a transition where the main activity of a software engineer is shifting from rowing (focusing on one thing at a time and producing good code) to steering (managing multiple workstreams, context switching all day, and exercising sound judgment throughout). That is mentally taxing, and at times at odds with the skills, and sometimes the identities, we’ve built over the years.” Read the full essay for plenty of data on commit volume, CI time, and how practices changed. Shout outs Below are some other essays sent in by readers that get into detail about how things have changed. ‘ Rebuilding our Deterministic Tax Engine for an AI Native World ’ by David Nisenbaum, Founding Engineer at Sphere, on how the company did it with agents. ‘ A year of contrasts: how software engineering is changing at Pulumi ’ by Levi Blackstone, Principal Software Engineer at Pulumi. Case studies of shipping features in days that used to take months, and how build systems and engineering practices have changed. ‘ Gradually, then suddenly: from “learn to code” to “coding is solved”… and back again ’ by Marcell Dietl, Tech Lead &amp; Software Architect at Frontmark, on why non-functional requirements remain ones that humans make, and how engineering practices and hiring practices have changed. ‘ What a small team with old code can do with AI (and what it can’t, yet) ’ by engineering manager Ygor Cardoso, including interesting details on the extra work created for devs when non-engineers start to contribute code. AI transformed the work at Homie by Abdul Osman, Founding Engineer at Homie on how they rewrote the backend three times in a year, the move from IDEs to terminals, and how developer practices changed. The return of a software engineer . Victor Zhang studied software engineering in 2006, then moved to work in finance. In 2024, he returned to software engineering at a 50-person company to freshen it up in Python, using ChatGPT. He writes that 2026 “changed everything.” 10x what? by Krzysztof Maliszewski, Software Engineer at Coralogix. This is an interesting survey of 40 engineers at Coralogix – where half admit they’re addicted to agents! 2. Essays by solo builders and tiny teams We were impressed by some stories from readers about how far a single dev or a team of just 2–4 people can get these days, with agents helping them build software more ambitious than ever. Winner: ‘I’m a 100x engineer now!’ Edited excerpt from David Veszelovszki’s essay , the creator of Cmdr : ‘a file manager from 2026, the spiritual successor of Total Commander,’ and former Sourcegraph software engineer ‘After 30+ years of coding the old-fashioned way, I’m extremely enthusiastic and about 100x faster with AI! It has changed my entire workflow, and my life. While I’m writing this, I’m painting the kids’ room. Claude helped select the paint and calculate the amount I needed. I made all the decisions, I own everything that happened, while Claude did the research and prepared the decisions for me. That’s also exactly how I work. Today, while I’m painting, Claude is fixing bugs, developing features, and preparing a release. I’m even considering getting a day job because I could run my current project, Cmdr , for an hour a day, with agents carrying the rest. What a time to be alive! Speed! Lines of code is far from a perfect metric to describe complexity but it’s easy to measure and it kinda correlates with complexity? So I’ll use it here. An older snapshot of Sourcegraph’s main repo is still available so I know that my average output on the days when I pushed code was 194 LoC/day between 2022–2025 when I worked there. That many sweaty, reviewed, production-ready code lines from my own little fingers—okay, with the help of GitHub Copilot. And these were my active workdays. So, my real average output was closer to 100 LoC per ca</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">13</div>
+        <div class="article-content">
+          <h2><a href="https://simonwillison.net/2026/Nov/24/astra-historical-mystery/" target="_blank">GPT 6.2 Astra Solves a Historical Mystery</a></h2>
+          <div class="meta">
+            <span class="source">simon-willison</span>
+            <span class="date">Nov 24, 2026 &middot; 16:53 UTC</span>
+          </div>
+          <p class="summary"><span>GPT 6.2 Astra Solves a Historical Mystery Here&#x27;s an interesting case-study in using GPT-6.2 Astra for historical research, from history professor Mark Humphries: With only minimal prompting, GPT-6.2 Astra was able to autonomously identify the creator of an anonymous 1808 sketchbook held at Yale’s Beinecke Library .</span> <span>It did so extremely quickly (in just 22 minutes), using publicly available primary and secondary sources.</span> <span>To do so, it discovered a little known source in a paper archive, predicted that it would prove its hypothesis if examined and, in the end, it did.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>GPT 6.2 Astra Solves a Historical Mystery Here&#x27;s an interesting case-study in using GPT-6.2 Astra for historical research, from history professor Mark Humphries: With only minimal prompting, GPT-6.2 Astra was able to autonomously identify the creator of an anonymous 1808 sketchbook held at Yale’s Beinecke Library . It did so extremely quickly (in just 22 minutes), using publicly available primary and secondary sources. To do so, it discovered a little known source in a paper archive, predicted that it would prove its hypothesis if examined and, in the end, it did. Not only that, but this new source turns out to be a major find on its own that will be of significant interest to both Canadian and fur trade historians. Here&#x27;s the digitized sketchbook . Astra found a diary</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">14</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/business/customer-stories/ifood" target="_blank">How iFood scales coding agents across 15,000 repositories</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Nov 24, 2026 &middot; 00:00 UTC</span>
+          </div>
+          <p class="summary"><span>In the internal security platform, the number of vulnerabilities fixed more than doubled.</span> <span>The challenge isn’t the task—it’s the scale iFood maintains more than 15,000 code repositories.</span> <span>A dedicated runtime .</span> <span>“Teams can focus on solving their business problems and delegate execution to our platform.” —Victor Coelho, Senior Software Engineer, iFood A coding agent in the cloud, accessible through an API The team describes the Remote Agents Platform as an API that launches a remote agentic coding task.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>November 24, 2026 How iFood scales coding agents across 15,000 repositories Contact sales Company size: Enterprise Region: Latin America Industry: Technology Products: API 15,000 code repositories at iFood 25,000+ runs completed by the platform US$0.04 average inference cost per run 2x+ as many vulnerabilities fixed through the security platform The Remote Agents Platform turned engineering tasks into API calls: teams delegate the work, execution takes place in a remote sandbox, and the result comes back as a merge request. In the internal security platform, the number of vulnerabilities fixed more than doubled. The challenge isn’t the task—it’s the scale iFood maintains more than 15,000 code repositories. Each periodically needs specific tasks performed: validating code to ensure it meets internal standards, fixing vulnerable dependencies, or running an analysis. None of these tasks is difficult on its own. The challenge comes when those tasks multiply. “Solving this for one repository is easy. The challenge is solving it at scale,” says Victor Coelho, Senior Software Engineer at iFood. “The Remote Agents Platform is designed to make it possible to solve this at scale across all 15,000 repositories.” Before the platform, each team tackled the problem in its own way—and they all ran into the same obstacle. “Before, we had fragmented solutions. Imagine several teams at iFood trying to solve different problems, but without this layer, this agentic runtime, available to them. In the end, those solutions always ran into the same problem.” What was missing wasn’t intelligence or a use case. It was execution infrastructure. A dedicated runtime . “Teams can focus on solving their business problems and delegate execution to our platform.” —Victor Coelho, Senior Software Engineer, iFood A coding agent in the cloud, accessible through an API The team describes the Remote Agents Platform as an API that launches a remote agentic coding task. The cycle has three steps: the user submits a prompt and environment requirements through a REST call; the platform processes the task on a dedicated remote runner inside an isolated sandbox; and the result is retrieved later. “The platform’s entry point, its interface, is a simple REST API. Users can use this API to create the runs they need. Internally, we handle and manage the entire lifecycle and delegate execution to isolated sandboxes,” he explains. Task progress can be monitored in real time. The runner’s internal design alternates between two different types of steps—and that combination makes the overall workflow predictable. Deterministic steps bookend the workflow: cloning the repository, importing the skills the agent can use, and setting up the working branch at the start; publishing the merge request and making the generated artifacts available at the end. In between is the agentic execution itself, running GPT‑5.6 Luna inside the sandbox. “It’s a combination of those two things: deterministic steps and agentic execution within the workflow.” The sandbox runs Ubuntu and includes the toolchains iFood’s ecosystem requires—Python, Java, Kotlin, C#, TypeScript, Rust, JavaScript, and Go—along with general-purpose tools. Beyond the sandbox, the agent can access Nexus, GitLab, Docker, Snyk, Kubernetes, and AWS. Why GPT‑5.6 Luna The model choice came down to three factors considered together, rather than just one. “We chose GPT‑5.6 Luna because, among models at the same checkpoint, the benchmarks showed it offered a great balance of intelligence, efficiency, and execution speed—how quickly it could complete tasks. Those three qualities together led us to choose GPT‑5.6 Luna.” That balance matters more for a platform built to scale than it would for a one-off use case. With tens of thousands of tokens being consumed, the average cost of four U.S. cents per run stops being a minor detail and becomes an architectural consideration. “Given our plans to scale the platform across many use cases at iFood, the balance of efficiency and intelligence that OpenAI’s model provides ensures we can scale sustainably.” —Victor Coelho, Senior Software Engineer, iFood How to tell whether the agent completed the task Delegating execution at scale creates a new challenge: automatically determining whether the agent did what it was supposed to do. iFood’s answer comes in the step after the session. Once execution is complete, the result is processed using OpenAI’s Structured Outputs, which requires the output to conform to a predefined contract. “We process the result using Structured Outputs, which ensures the response follows a predefined contract. From the agent’s session, we can identify the outputs within the response structure we expect. This helps reduce uncertainty and ensures we can always get a response from the agent’s session, whether positive or negative.” —Victor Coelho, Senior Software Engineer, iFood The first major user: security The platform already powers an internal iFood security product that scans the 15,000 repositories for vulnerable dependencies and attempts to fix them. The migration had a direct impact: “With our platform, the accuracy of those changes, those fixes, more than doubled,” says Coelho. This use case illustrates the idea behind the platform: the security team didn’t need to build its own agentic runtime or become experts in agent orchestration. It needed to call an API. Asynchronous execution gives developers their time back The team emphasizes what asynchronous execution frees developers to do, rather than replacement. Because the task is delegated and runs without supervision, the developer doesn’t have to stay focused on monitoring it. “While they’re in a meeting, they can launch a code fix, a performance analysis, or another task that’s a little more routine—something they can delegate without having to monitor it at that moment.” Routine work no longer competes for the team’s attention. That leaves time for problems that require judgment. “You can unlock those productivity gains without necessarily having to monitor the work as it happens.” —Victor Coelho, Senior Software Engineer, iFood Modeled on the APIs that inspired it The Remote Agents Platform was designed as an internal layer with similarities to the way OpenAI makes this type of task available to external customers. “The Remote Agents Platform drew a lot of inspiration from OpenAI’s APIs, both the Batch API and the Agents API, which is an even more recent OpenAI product. We built a platform that resembles those products, but is internal to iFood.” The inspiration went beyond the concept. It extends to the design of the interfaces, the organization of , and the approach to asynchronous execution with results retrieved later. “These products directly inspired how we built our solution.” —Victor Coelho, Senior Software Engineer, iFood Results at a glance The platform has completed more than 25,000 tasks, consuming more than 27 billion tokens, at an average cost of US$0.04 per run. After migrating to the Remote Agents Platform, the internal security platform more than doubled both the accuracy of its fixes and the number of vulnerabilities resolved. Coverage extends across iFood’s more than 15,000 code repositories. All runs use GPT‑5.6 Luna, chosen for its balance of intelligence, efficiency, and speed. Structured Outputs ensures that each session returns a result that follows a predefined contract, whether positive or negative. Product teams have moved from building fragmented solutions to delegating agentic execution through a REST API. Lessons for leaders The bottleneck is often the runtime, not the use case. Several teams already knew what they wanted to automate; they lacked an environment in which to run it. Combine deterministic steps with agentic execution. Cloning, publishing, and making artifacts available don’t require a model; the complex task in between does. Treat cost per run as an architectural decision. At scale, the cost per task determines what is feasible to automate. Require outputs to follow a contract. Without a structured response, there’s no way to know at scale whether the agent achieved its objective. Asynchronous execution is the real productivity gain. The value lies in not having to monitor the work, rather than completing it faster while watching over it. Tips Expose agentic capabilities through an internal API so other teams can use them without rebuilding the infrastructure. Isolate each run in its own sandbox, with your ecosystem’s toolchains already installed. Choose a model by considering intelligence, cost, and speed together, rather than a single benchmark. Use structured outputs to classify success and failure automatically. Start with an internal user with a clear pain point and high volume—at iFood, that was the security platform. Next steps The team plans to bring the platform to many more use cases across iFood, expanding the range of internal products that delegate agentic execution to it—with cost per task determining whether that expansion can be sustained. Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Keep reading Cisco and OpenAI redefine enterprise engineering with Codex May 27, 2026 Rakuten fixes issues twice as fast with Codex Mar 11, 2026 How Endava builds an agentic organization with Codex May 28, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">15</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/business/customer-stories/clay-plugins-openai" target="_blank">Clay helps sales teams win with Codex and ChatGPT</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Nov 24, 2026 &middot; 00:00 UTC</span>
+          </div>
+          <p class="summary"><span>November 24, 2026 Clay helps sales teams win with Codex and ChatGPT ChatGPT and Codex integrations help Clay users research deals and turn data into go-to-market plays, and GPT‑6 models handle the reasoning.</span> <span>Clay ⁠ (opens in a new window) is a self-learning revenue engine designed to help.</span> <span>Using GPT‑6 Astra, GPT‑6 Sol, and other models, Clay enables users to build lists of companies and people, enrich those records using agents, and use that information in go-to-market plays.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>November 24, 2026 Clay helps sales teams win with Codex and ChatGPT ChatGPT and Codex integrations help Clay users research deals and turn data into go-to-market plays, and GPT‑6 models handle the reasoning. Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API, Codex, ChatGPT Even when sales teams have plenty of data about a prospect, they can still struggle to understand what matters most and develop a winning pitch. Clay ⁠ (opens in a new window) is a self-learning revenue engine designed to help. Using GPT‑6 Astra, GPT‑6 Sol, and other models, Clay enables users to build lists of companies and people, enrich those records using agents, and use that information in go-to-market plays. Clay also brings these capabilities to where customers are already working with plugins for Codex and ChatGPT, making it easier to create and run go-to-market workflows and research accounts and deals. “Clay in ChatGPT gives sales reps a way to understand more about the customers they’re trying to sell to. It brings all of that rich context to the places they’re already working.” —Jeff Barg, Head of AI, Clay Giving sales reps more context to act on Clay’s Codex integration lets builders create and run go-to-market plays in Codex, while giving sales reps access to data they can use to research an account or understand a deal they’re trying to close. Jeff has seen reps combine information from their own systems and public datasets to determine how to best communicate their product’s value to a customer. “Customers love using Codex for a lot of different tasks in sales,” he says. “We’ve seen the best sales reps be the most empowered by this.” Clay’s ChatGPT plugin brings the same customer data into another tool reps already use, helping them learn more about prospects without leaving ChatGPT. Jeff says, “It’s been a big success.” Matching intelligence and cost to the task OpenAI models power Claygent’s research, qualification, enrichment, and signal detection, as well as the agent that helps users build workflows and coordinate other Clay agents. Clay uses GPT‑6 Sol as its primary model, with GPT‑6 Astra for harder tasks and GPT‑6 Luna for cost-sensitive work. That range supports background research and copywriting as well as agents that users work with directly. “GPT-6 Sol is a really great model for go-to-market plays. It has really good intuition and can build long-horizon, outcome-based go-to-market tasks.” —Jeff Barg, Head of AI, Clay The Responses API lets Clay use different levels of intelligence and cost through the same interface. “Having the same Responses API across the different price points is something that’s super appealing to us with OpenAI models,” said Jeff. Building end-to-end plays that self-improve over time GPT‑6 Astra also helps Jeff build and test software. He used to spend much of his time manually checking features he had built; now he can ask GPT‑6 Astra to handle more of that work. He explains, “GPT‑6 Astra really changed how I build software because it fully closed the loop on the engineering process. Now I can have Astra write code, add tests, and then actually run the tests and test the feature and record that and upload that in the PR. It simplifies my life a lot.” For Clay’s customers, Jeff sees GPT‑Live‑1 as a way to use Clay and Codex by voice and help prospects learn about a product. Clay is working on inbound sales development features that would let an agent show a product or service to a prospect. He also sees the Decisions API as another way to integrate models into Clay and open up new use cases. Clay’s ambition is to carry go-to-market workflows from start to finish, with agents that improve as they learn from the results. For Jeff, the goal is to empower builders “to bring the same shift that happened in software engineering to go-to-market.” OpenAI &lt;3 startups Join the community Start building (opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Keep reading Richpanel helps companies automate 50% of support in 30 days Startup Nov 23, 2026 Hebbia sees improvements in financial research with GPT-6 Astra Nov 20, 2026 Cogent and OpenAI build cyber defense factories for enterprises Startup Nov 10, 2026</p></div></details>
+        </div>
+      </article>
+  </main>
+
+  <footer>
+    <div class="stats">
+      <span>Curated 15 of 97</span>
+      <span>&middot;</span>
+      <span>18/21 sources</span>
+    </div>
+    <div>Generated by AI Daily Digest</div>
+  </footer>
+
+</div>
+</body>
+</html>
