@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Daily Digest - 2026-12-11</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --border: #2a2d3a;
+    --text: #e1e4ed;
+    --text-dim: #8b8fa3;
+    --accent: #6c8cff;
+    --accent-glow: #4a6bff;
+    --number: #3d4260;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont,
+                 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header .logo {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  header h1 {
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+
+  header .subtitle {
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  .cache-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text-dim);
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+
+  /* ── Articles ── */
+  article {
+    display: flex;
+    gap: 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  article:last-child {
+    border-bottom: none;
+  }
+
+  .article-number {
+    flex-shrink: 0;
+    width: 32px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--number);
+    padding-top: 2px;
+    text-align: right;
+  }
+
+  .article-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .article-content h2 {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .article-content h2 a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .article-content h2 a:hover {
+    color: var(--accent);
+  }
+
+  .meta {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  .source {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .summary {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .summary a, .expanded-body a {
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .summary a:hover, .expanded-body a:hover {
+    text-decoration: underline;
+  }
+
+  .summary ul, .expanded-body ul {
+    margin: 8px 0;
+    padding-left: 20px;
+  }
+
+  .summary li, .expanded-body li {
+    margin-bottom: 4px;
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--text-dim);
+    padding: 60px 0;
+    font-size: 16px;
+  }
+
+  /* ── Expand accordion ── */
+  .expand-content {
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .expand-content summary {
+    cursor: pointer;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--accent);
+    background: var(--surface);
+    user-select: none;
+    list-style: none;
+  }
+
+  .expand-content summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .expand-content summary::before {
+    content: '▶ ';
+    font-size: 10px;
+    margin-right: 6px;
+    display: inline-block;
+    transition: transform 0.15s;
+  }
+
+  .expand-content[open] summary::before {
+    transform: rotate(90deg);
+  }
+
+  .expanded-body {
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-dim);
+    background: var(--bg);
+  }
+
+  .expanded-body p {
+    margin-bottom: 10px;
+  }
+
+  .expanded-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  footer .stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 8px;
+  }
+
+  footer .stats span {
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo">AI Daily Digest</div>
+    <h1>2026-12-11</h1>
+    <div class="subtitle">15 curated articles &middot; 18 of 21 sources</div>
+  </header>
+
+  <main>
+      <article>
+        <div class="article-number">1</div>
+        <div class="article-content">
+          <h2><a href="https://latent.space/p/lovable/" target="_blank">Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special</a></h2>
+          <div class="meta">
+            <span class="source">latent-space</span>
+            <span class="date">Dec 10, 2026 &middot; 21:51 UTC</span>
+          </div>
+          <p class="summary"><span>Play video Give 100 coding agents the same problem and you can throw out every answer that fails to compile.</span> <span>At AI Engineer CODE, we teamed up with Scott Tolinski of Syntax to ask Lovable cofounder and CTO Fabian Hedin how his team picks a winner.</span> <span>Fabian’s first reaction was to open the Vite source code and tell him to hold on.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>Play video Give 100 coding agents the same problem and you can throw out every answer that fails to compile. What if all 100 pass? At AI Engineer CODE, we teamed up with Scott Tolinski of Syntax to ask Lovable cofounder and CTO Fabian Hedin how his team picks a winner. For someone building a business on Lovable, the test might be whether a customer actually pays. That takes a little longer than running TypeScript. One problem Fabian’s team could test immediately was how much memory each preview used. An engineer proposed rewriting Vite in Rust. Fabian’s first reaction was to open the Vite source code and tell him to hold on. A week later, the engineer had a working version. Watch the annotated episode on YouTube for the diagrams from Fabian’s talk and a look at Orange Juice . In the episode Why Lovable’s first multi-agent system made the product worse Forking the computer along with the agent How Drafts lets you try several directions at once Why AI-generated apps look alike When one credit per message lost Lovable money What it would take for an agent to incorporate a company Thanks to Deepgram for sponsoring this episode. Thanks for reading Stay a little ahead of the curve. Fresh ideas, original reporting, and deep conversations in your inbox. Subscribe to Latent Space</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">2</div>
+        <div class="article-content">
+          <h2><a href="https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/" target="_blank">Accurate, robust transcription for real-world audio</a></h2>
+          <div class="meta">
+            <span class="source">deepmind</span>
+            <span class="date">Dec 10, 2026 &middot; 17:06 UTC</span>
+          </div>
+          <p class="summary"><span>Accurate, robust transcription for real-world audio Dec 10, 2026 | x.com Facebook LinkedIn Mail Gemini Transcribe Live 1 and Gemini Transcribe 1 bring higher-accuracy speech-to-text to real-time voice agents, long-form audio, and everyday Google products.</span> <span>We&#x27;re launching Gemini Transcribe Live 1 and Gemini Transcribe 1 to deliver accurate speech transcription for real-world audio.</span> <span>Gemini Transcribe Live 1 handles real-time streaming across 88 languages for voice agents and noisy phone calls.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>Accurate, robust transcription for real-world audio Dec 10, 2026 | x.com Facebook LinkedIn Mail Gemini Transcribe Live 1 and Gemini Transcribe 1 bring higher-accuracy speech-to-text to real-time voice agents, long-form audio, and everyday Google products. Parisa Haghani Principal Software Engineer Anton Beckerman Research Product Manager Share x.com Facebook LinkedIn Mail We&#x27;re launching Gemini Transcribe Live 1 and Gemini Transcribe 1, our latest speech-to-text models built for real-time streaming and long-form batch audio. Both models deliver higher accuracy across dozens of languages, handle background noise on phone calls, and let you add up to 1,000 custom terms to capture specialized vocabulary correctly. Developers and businesses can start building with both models today through Google AI Studio and the Gemini API. Summaries were generated by Google AI. Generative AI is experimental. We&#x27;re launching Gemini Transcribe Live 1 and Gemini Transcribe 1 to deliver accurate speech transcription for real-world audio. Gemini Transcribe Live 1 handles real-time streaming across 88 languages for voice agents and noisy phone calls. Gemini Transcribe 1 processes pre-recorded audio up to eight hours long with timestamps and multi-speaker separation. Developers and business customers can access both new audio models today in Google AI Studio and Gemini. Summaries were generated by Google AI. Generative AI is experimental. We launched two new speech-to-text models, Gemini Transcribe Live 1 and Gemini Transcribe 1, to turn speech into clear text. They capture live phone calls through background noise, transcribe recordings up to eight hours long, and accurately spell specialized terms like medicine names. Developers and businesses can use them to create accurate captions, separate different speakers, and build helpful voice agents. You&#x27;ll see these updates rolling out in the Gemini app and on YouTube. Summaries were generated by Google AI. Generative AI is experimental. Explore other styles: Today we&#x27;re announcing Gemini Transcribe Live 1 and Gemini Transcribe 1, building on our previously released transcription models. These are our first Gemini Audio models to use a new naming system, marking a new era of audio models as our research in this area continues to accelerate. Both models deliver higher accuracy and let you add up to 1,000 custom terms to improve recognition, tailored for two core transcription workflows: Gemini Transcribe Live 1 : Built for real-time streaming cascaded voice agents and live phone calls (8kHz telephony), and stronger recognition for short, noisy spoken replies and alphanumerics. Gemini Transcribe 1 : Built for batch transcription on audio up to 8 hours long, offering word-level timestamps and recognition of up to 8 speakers on recordings under 15 minutes. Higher precision across real-world audio Transcription quality shows up in the details: a pharmaceutical drug name spelled correctly, an account number captured in the right order, or a reply understood through background noise. Across external benchmarks, both Gemini Transcribe Live 1 and Gemini Transcribe 1 deliver clear accuracy gains over our previous transcription models , in both streaming and on pre-recorded audio use-cases. On Voice Arena , Gemini Transcribe Live 1 ranks #1 for streaming on both word error rate (WER) and entity accuracy, staying accurate even through background chatter, and #3 for pre-recorded audio. Both models also deliver major accuracy gains on Artificial Analysis over their predecessors, Gemini 3.5 Transcribe Live and Gemini 3.5 Transcribe. On Artificial Analysis , Gemini Transcribe Live 1 reaches a 2.6% streaming WER (#3 overall) and Gemini Transcribe 1 achieves 2.2% on non-streaming WER, down from 2.6%. Gemini Transcribe Live 1 also holds up under everyday background noise. On the Simple Voice Queries ( SVQ ) streaming benchmark across 12 locales, it leads across competitors and outperforms our previous transcription model, Gemini 3.5 Transcribe Live, across real-world audio conditions, staying close to its clean-speech accuracy. Consistent accuracy across languages and accents Gemini Transcribe Live 1 supports 88 languages and Gemini Transcribe 1 supports 93 languages. On Voice Arena, Gemini Transcribe Live 1 achieves top performance in WER and entity accuracy across all seven evaluated accents. On FLEURS, both models deliver consistently low word error rates across 25 major languages, with 19 below 5% WER/CER. They also automatically identify and return the language tags of the spoken audio so that downstream applications can skip manual language selection, automatically route calls, pick regional formatting, and trigger regional compliance workflows. Real-time voice agents on noisy phone lines Contact and live support centers are where live speech-to-text gets put to the test: compressed 8kHz phone audio, background chatter, and callers who answer with a quick &quot;yes&quot; or few words. Gemini Transcribe Live 1 can keep up with rapid voice-agent turn-taking on noisy phone lines without cutting speakers off early. It also accurately captures alphanumeric account codes as they are spoken out. Watch Gemini Transcribe Live 1 handle noisy 8kHz phone audio, background chatter, and rapid voice-agent turn-taking. Up to 8-hour transcription with word-level timestamps Meetings, earnings calls, and podcasts often run for hours. Gemini Transcribe 1 can handle continuous audio up to 8 hours long without losing track of the recording, processing pre-recorded audio ~30% faster than Gemini 3.5 Transcribe. Word-level timestamps let teams build synced captions, subtitle alignment, and compliance review tools out of the box. Transcribe a 6 hour 37 minute recording in one request, with word-level timestamps and accurate entities. Gemini Transcribe 1 supports recordings up to 8 hours long. Custom vocabulary for contextual biasing for up to 1,000 terms In domains like finance, legal, and customer support, one misspelled term can change the meaning of a record, whether it&#x27;s a medication name, a ticker symbol, or a legal citation. With custom vocabulary biasing, teams can pass up to 1,000 domain-specific terms in a single request, so both Gemini Transcribe Live 1 and Gemini Transcribe 1 spell them correctly when they&#x27;re spoken and leave them out when they&#x27;re not. Spell complex pharmaceutical drug names accurately using a custom medical glossary (up to 1,000 terms supported) in Gemini Transcribe 1. Upgraded multi-speaker recognition for up to 8 speakers Accurately separating different speakers is essential for transcribing videos. For recordings under 15 minutes, Gemini Transcribe 1 can separate up to 8 speakers cleanly in a single request. Cleanly attribute turns across up to 8 speakers with word-level timestamps. Early results from partners, developers, and enterprises Whether you are building a new cascaded voice agent or scaling high-volume contact center and media transcription pipelines, Gemini Transcribe 1 and Gemini Transcribe Live 1 fit directly into existing production stacks on Google AI Studio and Gemini for business . Real-time voice platforms like Pipecat, Agora, LiveKit, and Stream are already integrating Gemini Transcribe Live 1, so teams can drop streaming transcription directly into voice agents, telephony pipelines, and web apps: Early access teams are already putting Gemini Transcribe 1 and Gemini Transcribe Live 1 to work across multilingual speech therapy, audiobook quality control, contact centers, and real-time voice-agent captions: Start using our latest transcription models Gemini Transcribe Live 1 and Gemini Transcribe 1 are rolling out starting today: For Developers: Available today via the Gemini API and Google AI Studio . For Enterprises: Generally available in Gemini for business via API and the console . For Consumers: Available today in the Gemini app and on YouTube for automatic captions on all videos, including Shorts, and rolling out on Chrome and Google Antigravity . Get the latest news from Google in your inbox Done. Just one step more. Check your inbox to confirm your subscription. You can also subscribe with a . Your information will be used in accordance with Google&#x27;s privacy policy. You may opt out at any time</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">3</div>
+        <div class="article-content">
+          <h2><a href="https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company" target="_blank">How Metaview hit 90% AI adoption company-wide | Nick Mayhew</a></h2>
+          <div class="meta">
+            <span class="source">lennys-newsletter</span>
+            <span class="date">Dec 09, 2026 &middot; 13:02 UTC</span>
+          </div>
+          <p class="summary"><span>e human network behind AI Intro Sub-20% to 90%: the adoption curve From spreadsheets to a database anyone can query Live query: AI adoption by department Breaking down Claude Chat vs.</span> <span>Cowork SDR usage breakdown Building the week-by-week dashboard What drove the October/November inflection Rook: Metaview’s internal Slack coding agent Build vs.</span> <span>buy: what building Rook actually taught them Why you have to get hands-on to understand agents Cost and optimization: what changes in 2027 What Nick is building and playing with right now Prompting when Claude won’t cooperate<ul><li>Claude Code: <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">https://claude.com/product/claude-code</a></li><li>ChatGPT/Codex: <a href="https://chatgpt.com" target="_blank" rel="noopener">https://chatgpt.com</a></li><li>Rook (Metaview’s internal Slack agent): <a href="https://www.metaview.ai/" target="_blank" rel="noopener">https://www.metaview.ai/</a> /blog/how-we-built-one-harness-for-every-metaview-agent</li><li>Salesforce: <a href="https://www.salesforce.com" target="_blank" rel="noopener">https://www.salesforce.com</a></li><li>Slack: <a href="https://slack.com" target="_blank" rel="noopener">https://slack.com</a></li><li>MCP (Model Context Protocol): <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">https://modelcontextprotocol.io</a> Other</li><li>Bending Spoons Q3 2026 results (AI inference cost per pull request): <a href="https://bendingspoons.com/documents/financials/2026/bsp-20260930x6k-20261119-210314.pdf" target="_blank" rel="noopener">https://bendingspoons.com/documents/financials/2026/bsp-20260930x6k-20261119-210314.pdf</a></li><li>Coinbase AI spend vs.</span> <span>token usage chart (Brian Armstrong on X): <a href="https://x.com/brian_armstrong/status/2070670644577280109" target="_blank" rel="noopener">https://x.com/brian_armstrong/status/2070670644577280109</a> Metaview: <a href="https://metaview.ai" target="_blank" rel="noopener">https://metaview.ai</a></li></ul></span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">4</div>
+        <div class="article-content">
+          <h2><a href="https://simonwillison.net/2026/Dec/8/anthropic/" target="_blank">Quoting Anthropic</a></h2>
+          <div class="meta">
+            <span class="source">simon-willison</span>
+            <span class="date">Dec 08, 2026 &middot; 19:17 UTC</span>
+          </div>
+          <p class="summary"><span>Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on.</span> <span>— Anthropic , Updates to our Usage Policy and cyber safeguards for cryptanalysis Tags: anthropic , claude , ai , llms , ai-ethics , generative-ai , ai-security-research , cryptography</span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">5</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/index/vulnerability-response-with-ai" target="_blank">Scaling a coordinated response to critical vulnerabilities</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 08, 2026 &middot; 18:00 UTC</span>
+          </div>
+          <p class="summary"><span>December 8, 2026 Security Scaling a coordinated response to critical vulnerabilities AI is helping security researchers uncover vulnerabilities in software that has been in use for decades.</span> <span>We bring security researchers, software developers and security providers together to share findings and prepare fixes ahead of public disclosure.</span> <span>Together, we use Codex and our frontier models to trace vulnerabilities across products, determine where customers are exposed and test ways to protect them before a patch is ready.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 8, 2026 Security Scaling a coordinated response to critical vulnerabilities AI is helping security researchers uncover vulnerabilities in software that has been in use for decades. As the pace of discovery accelerates, so does the pressure on the people responsible for protecting customers. We want Codex to be as useful to the engineer receiving a vulnerability report as it is to the researcher who filed it. Some of the most time-consuming work in cybersecurity begins when that report arrives. A single flaw in widely used software can affect many different products, and even small differences in how those products are built or configured can change who’s at risk and what it takes to protect them. We’re continuing to coordinate ⁠ the response to some of the most serious vulnerabilities in software that much of the internet depends on. We bring security researchers, software developers and security providers together to share findings and prepare fixes ahead of public disclosure. Together, we use Codex and our frontier models to trace vulnerabilities across products, determine where customers are exposed and test ways to protect them before a patch is ready. Understanding how far a vulnerability reaches Recently, Adam Kues of Searchlight Cyber’s research team ⁠ (opens in a new window) discovered a serious vulnerability in .NET on Windows using Codex and OpenAI’s Daybreak ⁠ models. When Searchlight Cyber shared its discovery with us, we began working together to understand how far the vulnerability reached and what we could do to protect customers. The vulnerability, known as NemesIIS, involved a chain of logic flaws in software shared by Microsoft Exchange Server and SharePoint Server. Because the two products use that software differently, confirming that one was vulnerable told us relatively little about the risk to the other. This is where AI can take on some of the most labor-intensive work in a security investigation. Researchers often need to install and configure multiple versions of the same software, compare how they behave and verify which versions and configurations are affected. We used Codex to analyze the binaries for both products and independently verified our findings in controlled research environments on systems we owned. On the Exchange server we tested, an attacker could run code without signing in (unauthenticated remote code execution, or RCE). On the SharePoint server we tested, doing so required an account with permission to add or edit site content. For a security team responsible for both systems, that distinction can change which servers they prioritize and how they protect them. We jointly reported our findings to Microsoft with Searchlight Cyber and notified the U.S. Cybersecurity and Infrastructure Security Agency (CISA). While Microsoft developed a patch, we also used Codex to design and test temporary protections in our lab. This work is especially important for organizations that may need time to test and deploy a security update across their systems. on Microsoft Update: Microsoft has released a security update ⁠ (opens in a new window) which indicates that the vulnerability extends beyond Exchange and SharePoint. Organizations should check where affected versions of .NET Framework are installed across their Windows environments, apply the applicable security updates, and review Microsoft’s guidance as quickly as possible. A narrowing window for defenders We expect discoveries like these to become increasingly common as AI gives researchers the ability to revisit decades of software and uncover flaws that might otherwise remain undiscovered for years. Attackers will increasingly have access to these capabilities, too. That gives defenders a narrowing window to get ahead. For vulnerabilities in widely used software, how quickly defenders can act often depends on how quickly many different organizations can work together. In October, we shared ⁠ how researchers at Calif used one of our models to discover a critical vulnerability in PHP, one of the most widely used programming languages on the web. PHP’s maintainers led the fixes. We helped coordinate the response with Wiz, Cloudflare and others, worked with maintainers to test fixes and released a tool to help organizations identify potentially vulnerable versions of PHP. Putting more capable AI in the hands of defenders We want more of the people responsible for securing the world’s software to have access to the same capabilities that are accelerating vulnerability discovery. That’s why we’ve recently expanded ⁠ Daybreak access for trusted security researchers, security companies, open source maintainers and organizations protecting essential services. Through Patch the Planet ⁠ (opens in a new window) , we’re helping open source maintainers investigate vulnerabilities and develop and test patches. With commercial software vendors and security providers, we’re working to assess the impact of vulnerabilities across products, coordinate disclosure and get fixes to customers faster. Because so much of the internet runs on shared software, a single discovery can help protect people and organizations around the world, including those without dedicated security teams of their own. For a small business running its own email server, the work of several research teams can arrive in the form of a single security update. As our models improve, one of the most important measures of progress will be how much we can shorten the time between discovering a vulnerability and getting a fix onto the systems people rely on. We’re grateful to Searchlight Cyber for sharing their discovery and working alongside us, and to Microsoft for moving quickly to protect customers. Cybersecurity 2026 Author OpenAI Keep reading View all Joint statement from OpenAI and Anthropic on recent advances in cryptography Security Dec 5, 2026 Joint statement on transition to post-quantum cryptography Security Dec 2, 2026 OpenAI and AWS expand partnership at re:Invent Company Dec 1, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">6</div>
+        <div class="article-content">
+          <h2><a href="https://latent.space/p/apify/" target="_blank">⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify</a></h2>
+          <div class="meta">
+            <span class="source">latent-space</span>
+            <span class="date">Dec 08, 2026 &middot; 16:00 UTC</span>
+          </div>
+          <p class="summary"><span>Play video What if the first thing your agent buys is an API call? Your agent finds a scraper that charges by the result.</span> <span>At AI Engineer CODE, swyx sat down with Jan Čurn (@jancurn) , cofounder and CEO of Apify.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>Play video What if the first thing your agent buys is an API call? Say you want a list of events on Luma. Your agent finds a scraper that charges by the result. How much money should you give it when the whole point of running the scraper is to find out how many events there are? At AI Engineer CODE, swyx sat down with Jan Čurn (@jancurn) , cofounder and CEO of Apify. In October alone, Apify paid developers over $2 million , four times what it paid a year earlier. We wanted to know what those developers sell and what changes when an agent picks up the tab. If you can, watch the annotated episode on YouTube . At 11:21 you can see the agent pay for the Luma scraper. In this Lightning Pod How Jan got into the AI Engineer MCP track using MCP Why a scraper with just 20 customers can be worth maintaining When an agent needs a wallet even though it has an API key How x402 and the Machine Payments Protocol handle payment The three-digit invoice number that capped Apify at 1,000 invoices a day Is Apify the OpenRouter for tools? Thanks to Jira by Atlassian for sponsoring this episode. Apify Store — browse the tools developers sell as Actors Jan’s Run by Apify key — creator payouts and the agent demo Jan’s AI Engineer talk on building tools for agents Chapters 00:00 $2 million a month to creators 00:21 Are agents actually buying anything? 01:28 Jira by Atlassian 01:44 Jan Čurn and the MCP application 02:28 What’s an Apify Actor? 04:12 Getting a two-sided marketplace started 04:32 What Apify pays creators 05:30 Why web scraping sells 06:49 Lead generation and automated workflows 08:37 How agents pay for tools 09:21 x402 and the Machine Payments Protocol 10:06 One API key in Claude 11:21 Watch an agent pay for a Luma scraper 12:20 Pricing a job with an unknown cost 13:10 Building a billing system 14:44 Running out of invoice numbers 15:25 The OpenRouter analogy 17:46 Rethinking security 20:22 Designing for agents with MCP and plain text 21:59 The case for smaller engineering events Thanks for reading Stay a little ahead of the curve. Fresh ideas, original reporting, and deep conversations in your inbox. Subscribe to Latent Space</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">7</div>
+        <div class="article-content">
+          <h2><a href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank">Nano Banana 3 brings precise creative control to your images</a></h2>
+          <div class="meta">
+            <span class="source">deepmind</span>
+            <span class="date">Dec 08, 2026 &middot; 14:20 UTC</span>
+          </div>
+          <p class="summary"><span>Nano Banana 3 brings precise creative control to your images Dec 08, 2026 | x.com Facebook LinkedIn Mail Nano Banana 3 is our best and most precise image model yet.</span> <span>You can try Nano Banana 3 starting today in the Gemini app, Google AI Studio, and creative tools like Adobe and Figma.</span> <span>You can try Nano Banana 3 today in the Gemini app, Google Flow, and the Gemini API.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>Nano Banana 3 brings precise creative control to your images Dec 08, 2026 | x.com Facebook LinkedIn Mail Nano Banana 3 is our best and most precise image model yet. Pick out any object in an image and edit it while the rest of the scene stays intact. It also brings transparent backgrounds, more consistent characters, and edits that hold up over many turns. Bea Alessio Group Product Manager, Google DeepMind Nicole Segaran Associate Product Manager, Google DeepMind Share x.com Facebook LinkedIn Mail Your browser does not support the audio element. Listen to article [[duration]] minutes This content is generated by Google AI. Generative AI is experimental We’re introducing Nano Banana 3, our newest image model designed to give you precise control over your visual creations. It lets you isolate objects, split images into editable layers, and make detailed edits without disturbing the rest of your scene. You can try Nano Banana 3 starting today in the Gemini app, Google AI Studio, and creative tools like Adobe and Figma. Summaries were generated by Google AI. Generative AI is experimental. We&#x27;re introducing Nano Banana 3, our most capable image model built for precise creative control and editing. You can now isolate objects, split images into editable layers, adjust colors, and create transparent backgrounds. The model delivers better subject consistency across multi-turn prompts and supports image upscaling up to 8K. You can try Nano Banana 3 today in the Gemini app, Google Flow, and the Gemini API. Summaries were generated by Google AI. Generative AI is experimental. We&#x27;re introducing Nano Banana 3, our newest image model designed to give you precise control when creating and editing pictures. It understands individual objects within a scene, letting you separate visuals into distinct layers to adjust colors, swap text, and remove backgrounds with a simple tap. You can make changes step by step while keeping characters, lighting, and layout consistent from image to image. You&#x27;ll find it rolling out today across Google tools, Adobe, and Figma. Summaries were generated by Google AI. Generative AI is experimental. Explore other styles: Last updated on December 9, 2026 Today we’re introducing Nano Banana 3 — our best image model yet, built to give people more precision and control over their creations. It directly addresses top user feedback from the past year, introducing more granular controls, transparent backgrounds, reliable character consistency, and high-quality multi-turn edits. Nano Banana 3 lets you tweak, build, and polish your work step by step. Swap a poster headline without breaking the layout, move a product while the lighting adjusts automatically, recolor an asset with exact hex codes, or export clean logos on transparent backgrounds. Here are all the new capabilities that are available within the model. Try Nano Banana 3 today in the Gemini app , Google AI Studio / the Gemini API , Gemini for business , Google Flow , and more. Availability and specific features will vary by product. What’s new in Nano Banana 3? Nano Banana 3 has a better understanding of what&#x27;s in an image. It recognizes the individual objects, subjects and details, and can separate them into distinct pieces. That means you can change one piece at a time, instead of starting over every time you want something different. Isolate anything with a tap or prompt: Nano Banana 3 uses spatial understanding to identify and isolate the pixel boundaries of objects from a simple tap, doodle, or prompt description. This lets users target and edit a single object while keeping the rest of the scene completely untouched. Split any image into layers: Prompt a flat image into separate layers: the background, the objects, and the text. Nano Banana 3 fills in what was hidden behind each piece, so you can work on one layer without disturbing the others. Color and font control: Recolor an object with a specific hex code, or restyle text by naming a font. Make any background transparent: Create stickers, icons, and assets on transparent backgrounds, or pull subjects out of existing images. Live editable text and scene-aware effects: Request SVG outputs in the API or Google Flow to upgrade from static layers into live editable text and scene-aware effects, giving you layered, customizable files instead of flat images. Fully editable text: Rewrite, restyle, or reposition copy directly inside the vector file. Adaptive scene effects: Shadows shift dynamically, labels conform to curved surfaces, and reflections react to background elements like water. What’s improved in Nano Banana 3? We also worked on the things you rely on most, wherever you use Nano Banana 3. Multi-turn consistency: Refine your scene step by step. The model follows evolving requests more closely while the rest of the composition stays the same. Subject consistency: Keep characters and products recognizable from scene to scene. Text rendering and localization: Render crisp, legible text, or translate copy inside existing visuals. Visual quality and upscaling: Experience richer lighting, finer textures, and improved instruction following across native 1K and 2K outputs, with options to upscale up to 4K and 8K. Brand and style control: Keep a style consistent across images using multiple images, so a set of visuals follows the same design system. Real-world knowledge: Grounded in the Gemini model’s real-world knowledge and web search, Nano Banana 3 more accurately renders specific subjects and real-world concepts. Aspect ratios: Adapt images to different aspect ratios. Building with and for creatives Nano Banana 3 was built to push the boundaries of design and creative development, amplifying human craft and serving as a tool for creators. We’ve listened to what creatives, builders, and designers need to help shape this model, and we’re excited to bring these capabilities directly into the products where they already live and work. We’re starting with integrations rolling out in platforms like Adobe, Figma Weave, Comfy, and Unreal Engine, so users can explore even more freely within their existing workflows. With spatial intelligence, native layering, and precise brand control, the model opens up new creative avenues across disciplines — from architecture and fashion to game design, typography, and beyond. We’re collaborating closely with leading creatives across some of these domains, like ZHA and Temi Coker , to build with Nano Banana 3 in real-world creative workflows. We look forward to sharing more of what they create in the coming months. What partners are saying We’re already seeing developers, creative platforms, and enterprise teams integrate Nano Banana 3 into their products. Here’s what early partners are saying: Providing clear ways to verify content As image models become more capable, we believe it’s critical to give people the tools they need to verify whether an image was created or edited with AI. Every image generated or edited with Nano Banana 3 carries our imperceptible SynthID watermark and C2PA Content Credentials , making it possible to see a visual’s origin and edit history. You can check image origin directly in the Gemini app, Google Search, and Gemini in Chrome, or upload media to SynthID Detector. Try Nano Banana 3 Starting today, Nano Banana 3 is rolling out globally: For everyone 1 : Try it in the Gemini app , Google Search , and Gemini book . If you’re a Google AI Pro, Ultra, or AI Pro for Education subscriber, try it in the Google Pics app and inside Google Docs, Slides, and Drive. For creatives and designers: Try it in Google Flow with access to additional tools for Google AI Pro and Ultra subscribers, or try it in the creative tools you already use like Adobe, Comfy, Figma Weave, and many more. For builders: Try it in Google Antigravity , build with the Gemini API paid tier, and try it in Google AI Studio with a paid API key or if you’re a Google AI Pro or Ultra subscriber. For enterprises: Try it in Gemini for business via the API and rolling out to the agent, in the Google Pics app and inside Google Docs, Slides, and Drive for select Google Workspace Business and Enterprise subscriptions, and in Google Ads . Nano Banana 3 turns image generation into a true editing workflow. We look forward to seeing how users push the boundaries of what’s possible. Get the latest news from Google in your inbox Done. Just one step more. Check your inbox to confirm your subscription. You can also subscribe with a . Your information will be used in accordance with Google&#x27;s privacy policy. You may opt out at any time</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">8</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex" target="_blank">Perplexity builds and secures AI search with Codex and Daybreak</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 08, 2026 &middot; 08:00 UTC</span>
+          </div>
+          <p class="summary"><span>December 8, 2026 Startup Perplexity builds and secures AI search with Codex and Daybreak Perplexity’s users get long-horizon work done with GPT‑6 Astra and GPT‑6 Sol, while its engineers build with Codex and Daybreak.</span> <span>Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API, Codex Perplexity ⁠ (opens in a new window) is a work agent that aims to help users “get to done,” says Nate Kupp, Perplexity’s VP of Engineering for Enterprise and Infrastructure.</span> <span>To support that mission, he’s helping build Perplexity’s agentic platform for knowledge work: Computer.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 8, 2026 Startup Perplexity builds and secures AI search with Codex and Daybreak Perplexity’s users get long-horizon work done with GPT‑6 Astra and GPT‑6 Sol, while its engineers build with Codex and Daybreak. Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API, Codex Perplexity ⁠ (opens in a new window) is a work agent that aims to help users “get to done,” says Nate Kupp, Perplexity’s VP of Engineering for Enterprise and Infrastructure. To support that mission, he’s helping build Perplexity’s agentic platform for knowledge work: Computer. Computer coordinates models, including GPT‑6 Astra ⁠ and GPT‑6 Sol ⁠ , to help users complete tasks from writing software to creating documents. Perplexity’s team uses Codex and GPT‑6 models to build its software, while Daybreak helps find security issues across systems. “We’ve been very excited about the performance of GPT-6 Sol and GPT-6 Astra, especially on coding and software tasks.” —Nate Kupp, VP of Engineering for Enterprise and Infrastructure, Perplexity Completing long-horizon tasks with GPT‑6 “Our goal is to help users get to done, even with very complex, long-range work that may take hours and days,” says Nate. To do that work, Computer gives users a choice of models, including GPT‑6 Astra and GPT‑6 Sol. Users can also have Computer select models for them, matching the level of intelligence to the demands of the task. Perplexity strives to give users access to the newest model capabilities, and Nate welcomes the launch of GPT‑6.1 Sol. “We’re always trying to push the frontier of performance and quality and lower costs,” he says. Ultrafast mode offers another way for Perplexity to improve the user experience, particularly in finance, legal, and other workflows where Nate says performance is especially important. Handing more of the software development lifecycle to Codex Perplexity’s engineering team uses Codex ⁠ and OpenAI models like GPT‑6 Astra for all software development, including writing code and tests, reviewing code, and examining the security implications of a pull request, according to Nate. He adds that the team can increasingly “take the entire end-to-end software engineering lifecycle and hand more and more of it to coding agents.” Engineers primarily run Codex across a fleet of remote development instances. “Engineers are producing code just from their phones on the go and even directly from Slack, triggering work and then having Codex go and spit out pull requests,” says Nate. Strengthening platform security with Cyber and Daybreak Perplexity has been testing Cyber models and the Daybreak ⁠ cybersecurity platform in extensive security reviews of its product and infrastructure. “Cyber and Daybreak have been a huge value to our security team.” —Nate Kupp, VP of Engineering for Enterprise and Infrastructure, Perplexity Daybreak helps the security team “connect the dots across many systems,” says Nate. An individual system may not appear to have a security issue on its own, but looking at several systems together can reveal something the team needs to address. From completing complex tasks to building and reviewing the platform behind them, Perplexity’s work with OpenAI technology supports its goal of helping users ‘get to done.’ OpenAI &lt;3 startups Join the community Start building (opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Keep reading View all Sierra completes 3 months of work in 2 days with Codex Startup Dec 4, 2026 Momentic builds software tests that adapt as products change Startup Dec 2, 2026 Netomi unlocks the agentic web for the enterprise Startup Nov 30, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">9</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/index/millennium-expands-openai-access" target="_blank">Millennium expands access to OpenAI models and expertise</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 08, 2026 &middot; 05:00 UTC</span>
+          </div>
+          <p class="summary"><span>December 8, 2026 Company Millennium expands access to OpenAI models and expertise Millennium, a global alternative investment firm, is deepening its collaboration with OpenAI through a multiyear agreement to expand access to ChatGPT, Codex and OpenAI expertise.</span> <span>The agreement arrives amid accelerating adoption of OpenAI models like GPT‑6 Astra and GPT‑6.2 Sol among financial institutions, banks, and hedge funds.</span> <span>Global Affairs Dec 9, 2026 OpenAI and Salesforce expand their partnership Company Dec 2, 2026 OpenAI and AWS expand partnership at re:Invent Company Dec 1, 2026</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 8, 2026 Company Millennium expands access to OpenAI models and expertise Millennium, a global alternative investment firm, is deepening its collaboration with OpenAI through a multiyear agreement to expand access to ChatGPT, Codex and OpenAI expertise. The agreement arrives amid accelerating adoption of OpenAI models like GPT‑6 Astra and GPT‑6.2 Sol among financial institutions, banks, and hedge funds. Millennium adopted OpenAI models early, and its investment, technology and operations teams have since worked with OpenAI to apply those capabilities to research and analysis, among other complex workflows. This expanded engagement continues the firm’s commitment to making leading commercial AI tools available to its employees. Under the expanded agreement, OpenAI applied AI engineers will continue working with Millennium’s technology and business leaders to identify where OpenAI products and models can build on that momentum and deliver greater impact. The agreement with Millennium adds to OpenAI’s work with financial institutions including the likes of JPMorgan Chase, Synchrony Bank, Morgan Stanley, Evercore, Customers Bank, and more. Partnerships 2026 Author OpenAI Keep reading View all How much water and electricity does AI use? Global Affairs Dec 9, 2026 OpenAI and Salesforce expand their partnership Company Dec 2, 2026 OpenAI and AWS expand partnership at re:Invent Company Dec 1, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">10</div>
+        <div class="article-content">
+          <h2><a href="https://www.lennysnewsletter.com/p/how-two-basketball-coaches-built" target="_blank">How two basketball coaches built an AI assistant coach with Claude Code | Bill Dettering and Mike Murphy (Hoopsalytics)</a></h2>
+          <div class="meta">
+            <span class="source">lennys-newsletter</span>
+            <span class="date">Dec 07, 2026 &middot; 13:02 UTC</span>
+          </div>
+          <p class="summary"><span>tly —Send cash to the world’s poorest Intro Meet Coach Bill and Coach Mike The problem they faced as coaches An assistant coach in your ear Encoding coaching expertise into prompts Making AI fun: NBA player comps Demo: From box score to game-day takeaways Picking models with OpenRouter Turning stats into coaching decisions How players feel about the stats and insights Using AI to get kids off screens Henry’s Claude-to-Gamma coaching report</span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">11</div>
+        <div class="article-content">
+          <h2><a href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/" target="_blank">Quoting Joint statement from OpenAI and Anthropic</a></h2>
+          <div class="meta">
+            <span class="source">simon-willison</span>
+            <span class="date">Dec 05, 2026 &middot; 18:13 UTC</span>
+          </div>
+          <p class="summary"><span>In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet.</span> <span>These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public.</span> <span>[...] We strongly support the government’s call⁠ to speed up the move to post-quantum cryptography—the new standards rely on different math principles that do not share the same weaknesses.</span> <span>These weaknesses are also unrelated to Anthropic’s recent papers on lattice cryptography⁠ .</span> <span>— Joint statement from OpenAI and Anthropic , on recent advances in cryptography Tags: anthropic , ai-security-research , openai , cryptography , ai</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public. [...] We strongly support the government’s call⁠ to speed up the move to post-quantum cryptography—the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to Anthropic’s recent papers on lattice cryptography⁠ . — Joint statement from OpenAI and Anthropic , on recent advances in cryptography Tags: anthropic , ai-security-research , openai , cryptography , ai</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">12</div>
+        <div class="article-content">
+          <h2><a href="https://simonwillison.net/2026/Dec/4/november/" target="_blank">November sponsors-only newsletter</a></h2>
+          <div class="meta">
+            <span class="source">simon-willison</span>
+            <span class="date">Dec 04, 2026 &middot; 18:48 UTC</span>
+          </div>
+          <p class="summary"><span>I just sent the November edition of my sponsors-only monthly newsletter .</span> <span>If you are a sponsor (or start a sponsorship now) you can access it here .</span> <span>Pay $10/month to stay a month ahead of the free copy!</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>I just sent the November edition of my sponsors-only monthly newsletter . If you are a sponsor (or start a sponsorship now) you can access it here . This month: LLM inflection points at AIE Code Summit Engineering impact of LLMs on Lenny&#x27;s Podcast My month of Claude Fable 5.2 External sandboxing for coding agents Claude helped solve the Riemann hypothesis Model releases in November My October newsletter can now be seen here , as a preview of what you&#x27;ll get. Pay $10/month to stay a month ahead of the free copy! Tags: newsletter</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">13</div>
+        <div class="article-content">
+          <h2><a href="https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/" target="_blank">Deep Dive on Grok Bot 1.0 — Lauren Tan &amp; Matt Palmer, SpaceXSI</a></h2>
+          <div class="meta">
+            <span class="source">latent-space</span>
+            <span class="date">Dec 04, 2026 &middot; 04:16 UTC</span>
+          </div>
+          <p class="summary"><span>Play video When Matt Palmer (@mattyp) joined Cursor, he set himself a small onboarding challenge.</span> <span>He gave an early Grok Bot access to the team’s knowledge bases and started asking it the questions he would normally ask a coworker.</span> <span>Grok Bot 1.0 · Lauren’s AI Engineer CODE talk · Matt and Sarah on developer videos 0:00 Cold open 0:20 Grok Bot’s road to 1.0 4:30 Meet Lauren Tan and Matt Palmer 7:20 Team Bots in Slack 11:32 The Grok Bot changelogs 13:57 A bot joins the call 15:27 11,000 pull requests and the revert rate 17:22 Making a skill restate the task 24:20 Optimizing skills with SkillOpt 26:56 Blind comparisons and skill evals 31:32 What the harness owns 34:25 Two bots and one pull request 44:00 A bot with its own computer 58:08 Rebuilding Cursor on Dune 1:01:10 How feedback reaches the team Thanks for reading Stay a little ahead of the curve.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>Play video When Matt Palmer (@mattyp) joined Cursor, he set himself a small onboarding challenge. How much could he learn without Slacking his new manager, Lee Robinson? He gave an early Grok Bot access to the team’s knowledge bases and started asking it the questions he would normally ask a coworker. A surprising amount of the answer was already in Slack. That’s the easiest way into this episode. The more interesting question is what happens when the same bot joins a Slack thread with your coworkers, comes to a meeting, and can pick up the work afterward. We sat down with Matt and Lauren Tan (@poteto) at AI Engineer CODE to see how far they’ve pushed that idea in Grok Bot 1.0 . If you can watch, see the annotated video on YouTube for the meeting demo, Matt’s changelog clips, and the original charts from Lauren’s talk. A bot gets a seat in the meeting Lauren gives an example from client engineering. Say she’s working on performance and misses a meeting where someone proposes a speedup. A bot sitting in on the call can pick up the idea, recognize why it matters to her work, and bring it back to her. That last step is what makes the meeting demo worth watching. Once you know what a person is working on, you have a reason to pay attention to one sentence in a 45-minute meeting. Matt takes it a step further. One bot can look for feedback on X and hand it to a second bot that kicks off cloud coding agents in Cursor Projects. The handoff matters because the bot can go from answering a question to assigning a piece of work in the tools the team already uses. What do you do with 11,000 pull requests? Lauren’s team merged about 11,000 PRs in October. She estimates that less than a fifth went toward new features. Most of the work went into bugs, polish, reliability, and speed. Her CODE talk shows the volume alongside the revert rate and app-performance measurements. Those are the numbers I’d want to see before getting excited about the PR count on its own. In the episode 11,000 merged PRs in a month and the revert rate behind the number What a bot can do after joining your Slack thread or team call Why a skill should restate the task before it gets to work Blind comparisons and rubrics for grading agent skills What the harness still owns as the models get better What a dedicated computer gives an always-on agent How real workflows become Grok Bot changelog videos Thanks to Jira from Atlassian for supporting this episode. Grok Bot 1.0 · Lauren’s AI Engineer CODE talk · Matt and Sarah on developer videos 0:00 Cold open 0:20 Grok Bot’s road to 1.0 4:30 Meet Lauren Tan and Matt Palmer 7:20 Team Bots in Slack 11:32 The Grok Bot changelogs 13:57 A bot joins the call 15:27 11,000 pull requests and the revert rate 17:22 Making a skill restate the task 24:20 Optimizing skills with SkillOpt 26:56 Blind comparisons and skill evals 31:32 What the harness owns 34:25 Two bots and one pull request 44:00 A bot with its own computer 58:08 Rebuilding Cursor on Dune 1:01:10 How feedback reaches the team Thanks for reading Stay a little ahead of the curve. Fresh ideas, original reporting, and deep conversations in your inbox. Subscribe to Latent Space</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">14</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/business/customer-stories/sierra-internal-ai-codex" target="_blank">Sierra completes 3 months of work in 2 days with Codex</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 04, 2026 &middot; 00:00 UTC</span>
+          </div>
+          <p class="summary"><span>December 4, 2026 Startup Sierra completes 3 months of work in 2 days with Codex Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.</span> <span>Allen Chen, an engineer on Sierra’s AI Acceleration team, and his colleagues used Codex ⁠ both to build Pinecone and to handle employees’ tasks within it.</span> <span>Allen says building an agent harness can take entire teams months.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 4, 2026 Startup Sierra completes 3 months of work in 2 days with Codex Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more. Start building with OpenAI Company size: Startup Industry: Technology Products: Codex Results 1 week To get an end-to-end cloud agent running with Codex Results 90% Of the team using Pinecone within 3 months of launch Results 2 days To build role-based access control vs. an estimated 3 months without Codex Sierra ⁠ (opens in a new window) builds AI agents that help companies like DIRECTV and Rocket Mortgage deliver better customer experiences and grow their businesses. To put the same technology to work internally, Sierra built an AI platform called Pinecone to help transform employees’ everyday work. Allen Chen, an engineer on Sierra’s AI Acceleration team, and his colleagues used Codex ⁠ both to build Pinecone and to handle employees’ tasks within it. Three months after Pinecone’s internal launch, more than 90% of Sierra was using it. “Codex has been there the whole way for us.” — Allen Chen, Engineer, AI Acceleration, Sierra Getting a cloud agent running in a week with Codex Sierra knew how much work goes into building an agent harness, the software around a model that manages how it uses tools and carries out tasks, because the company had spent its early years developing one for its customers. Allen says building an agent harness can take entire teams months. His team wanted to move faster by using an existing harness, freeing up engineering capacity for Sierra-specific features. Those included ways to keep internal and customer data separate and custom tools for testing and evaluating agents. The team connected Pinecone to Codex’s agent harness through the Codex app server. Pinecone relies on the app server to manage tools, MCP connections and skills, start and stop threads, create side threads, and steer work in progress. “We knew that we didn’t want to invest most of our in building something that already existed in open source that Codex had already optimized and made available as a great product for us.” — Allen Chen, Engineer, AI Acceleration, Sierra The team mapped out much of the sandbox infrastructure and product in a couple of days. Using the Codex app server, it had an end-to-end cloud agent running in just one week. The team then used Pinecone to accelerate further development. Bringing agents into everyday work at Sierra Teams across Sierra now rely on Pinecone, including go-to-market, HR, finance, and agent development. Beyond supporting open enrollment and answering internal product and data questions, Pinecone generates meeting and agendas, helping teams prepare and stay on track. It also helps employees stay on top of code reviews and Slack messages. As adoption grew, requests for features and reliability improvements followed. Pinecone was becoming essential to daily operations, and its permissions needed to keep pace. “Our whole company now depends on it,” Allen says. Shipping a major platform upgrade in two days Building role-based access control for Pinecone was essential but would require major changes throughout the platform. Allen needed to define roles and permissions, apply them at each relevant point, give employees a way to request access, and let administrators manage users. He estimates that this work would have taken at least a quarter without Codex. Refactoring the entire product and manually checking that nothing had been missed could itself have taken weeks, before accounting for the code changes. But with Codex, Allen says he completed the role-based access-control overhaul in two days. Pinecone and Codex helped him draw architecture diagrams and lay out the hundreds of steps. Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel. Allen then asked the Codex orchestrator to verify each pull request using browser tools in Sierra’s development environment. It returned a report with a testing matrix showing the scenarios it had checked. Allen directed the workflow through planning, implementation, and verification. The two-day overhaul covered 80 permissions, major code changes, access-request and administration tools, testing, and rollout across Sierra. “With Codex, I was able to output over a hundred pull requests and 50,000 lines of code and have it agentically verified with browser use all within just two days.” — Allen Chen, Engineer, AI Acceleration, Sierra Codex helped Sierra get Pinecone running quickly, and then helped Allen deliver the changes it needed as adoption grew. “Pinecone and Codex have completely transformed the way that everybody at Sierra works,” Allen says. “So it’s hard to imagine what work used to be like before agents.” OpenAI &lt;3 startups Join the community Start building (opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Keep reading View all How Braintrust turns customer requests into code with Codex May 29, 2026 Gondola doubles revenue as its team builds more with Codex Nov 12, 2026 How engineers at Nextdoor use Codex to build without limits Jun 9, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">15</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/business/customer-stories/intuit" target="_blank">Intuit and OpenAI build NightFalcon to secure complex workflows</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 03, 2026 &middot; 14:00 UTC</span>
+          </div>
+          <p class="summary"><span>December 3, 2026 Intuit and OpenAI build NightFalcon to secure complex workflows NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.</span> <span>Intuit and OpenAI collaborated to tackle a challenge many companies share: finding security flaws in complex business workflows that span services and repositories.</span> <span>In its own use of NightFalcon, Intuit reports that 87% of the system’s findings were confirmed vulnerabilities that were fixed, with the remainder assessed as benign.</span> <span>“Intuit and OpenAI built NightFalcon together to tackle a challenge many companies share: potential security gaps that span multiple services.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 3, 2026 Intuit and OpenAI build NightFalcon to secure complex workflows NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation. Contact sales Company size: Enterprise Region: North America Industry: Technology Products: API, Daybreak 87% of NightFalcon findings were confirmed vulnerabilities that were fixed, with the remainder assessed as benign. As AI accelerates code production, it can become harder to stay on top of vulnerabilities across systems and workflows. Intuit and OpenAI collaborated to tackle a challenge many companies share: finding security flaws in complex business workflows that span services and repositories. Together, they built NightFalcon, an AI-powered security-review system that uses a combination of OpenAI models available through Daybreak Red and Daybreak Blue. It reviews how business rules and permissions hold up across services and repositories, connecting potential vulnerabilities to the workflows they affect so engineers can validate and fix them. The result is a review that connects issues across services to their business impact, giving engineers the context, evidence, and reproduction steps they need to understand the problem and work on a fix. In its own use of NightFalcon, Intuit reports that 87% of the system’s findings were confirmed vulnerabilities that were fixed, with the remainder assessed as benign. “Intuit and OpenAI built NightFalcon together to tackle a challenge many companies share: potential security gaps that span multiple services. We open-sourced it so other security teams can build on it and raise the bar for how complex workflows are reviewed.” —Atticus Tysen, Chief Information Security Officer and Chief Information Officer, Intuit Tracing vulnerabilities across complex workflows As AI enables teams to write and change code more quickly, security teams have more code to keep up with. Each change can affect who can access data or where business rules are enforced. A feature can pass its functional tests and still leave a security gap. Consider a reimbursement workflow in which one service records requests, another approves them and a third sends payments. If the system doesn’t check who is allowed to edit a request, one user could change another person’s approved amount from $50 to $500. If that change doesn’t trigger a new approval, the payment service could see the request as approved and pay the higher amount. Beyond approval failures like this one, NightFalcon looks for authorization gaps, excessive permissions, and missing authentication. It examines how these weaknesses affect the full business workflow, including who can take an action and which service should enforce each rule. Investigating those connections manually across products and frequent releases takes substantial engineering effort. Intuit built NightFalcon to make that work more routine and give engineers a clearer path from finding to fix. “AI makes it practical to trace business workflows across services and repositories, connect code with the rules it should enforce, and surface potential issues for engineers to investigate,” —Erick Lee, Vice President, Cybersecurity, Intuit Building NightFalcon with OpenAI NightFalcon pairs Intuit’s application knowledge with the cyber capabilities of OpenAI models available through Daybreak Blue and Daybreak Red. Together, they built on Intuit’s initial implementation, refining agent instructions, context engineering, and orchestration to guide how the models investigate potential vulnerabilities. NightFalcon starts by mapping how an application’s services, data, and workflows connect in a code graph. Teams can supply policies and authorization rules to guide the review and which service should enforce that permission. Using this context, agents investigate potential vulnerabilities and follow workflows through the application to look for flaws in business logic. Higher-severity findings then undergo adversarial review, with separate agents challenging the evidence. That review can reject a finding, narrow its scope, or identify questions for an engineer to resolve. NightFalcon brings the results together in reports for security and engineering teams, including the affected code, supporting evidence, reproduction steps, and suggested fixes so engineers can validate and address the issues. “Engineers spend considerable time mapping security findings to business impact and vetting AI-generated claims. NightFalcon reduces that effort by explaining findings in terms of application workflows and business rules, and having agents debate the evidence before engineering review.” —Mukesh Aggarwal, Distinguished Engineer, Cybersecurity, Intuit Turning NightFalcon findings into security improvements Intuit reports that 87% of NightFalcon findings were confirmed vulnerabilities that were fixed, with the remainder assessed as benign. The most common findings were authorization gaps (about 3 in 10), excessive permissions (nearly 2 in 10), and missing authentication (about 1 in 7). These issues depend on business context, such as who should be able to change a record and which service is responsible for checking. “When assessing a potential vulnerability, we need to ask: Is it exploitable? Is it reachable? Is it real? NightFalcon helps us answer these questions and prioritize what to fix.” —Erick Lee, Vice President, Cybersecurity, Intuit The impact extends to how Intuit’s security team spends its time. “NightFalcon gives our security engineers more room to focus on any design flaws and work with teams to build security into products from the earliest stages,” says Lee. He adds that reviewing patterns across findings enables his team to spot recurring weaknesses and identify where developers could benefit from additional training. By connecting issues across an application, the team can identify shared root causes and prioritize fixes with broader impact. What’s next Together, Intuit and OpenAI have made deep, cross-application security reviews more repeatable and actionable. &quot;Reviewing complex business workflows across services and repositories was previously difficult to make a routine part of security review. OpenAI models and harnesses like NightFalcon make that depth of analysis more practical,” says Lee. Intuit open-sourced NightFalcon ⁠ (opens in a new window) so other security teams can build on its approach to reviewing complex workflows, both before release and as applications evolve. “We welcome contributions from other teams, including workflow examples, feedback, and code improvements, to help make NightFalcon better,” Lee says. Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Keep reading How iFood scales coding agents across 15,000 repositories Nov 24, 2026 How Revolut raises ambition without lowering the bar Nov 16, 2026 Shield helps technicians hand off legacy portal work with OpenAI Nov 13, 2026</p></div></details>
+        </div>
+      </article>
+  </main>
+
+  <footer>
+    <div class="stats">
+      <span>Curated 15 of 199</span>
+      <span>&middot;</span>
+      <span>18/21 sources</span>
+    </div>
+    <div>Generated by AI Daily Digest</div>
+  </footer>
+
+</div>
+</body>
+</html>
