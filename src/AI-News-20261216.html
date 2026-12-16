@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Daily Digest - 2026-12-16</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --border: #2a2d3a;
+    --text: #e1e4ed;
+    --text-dim: #8b8fa3;
+    --accent: #6c8cff;
+    --accent-glow: #4a6bff;
+    --number: #3d4260;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont,
+                 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header .logo {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  header h1 {
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+
+  header .subtitle {
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  .cache-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text-dim);
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+
+  /* ── Articles ── */
+  article {
+    display: flex;
+    gap: 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  article:last-child {
+    border-bottom: none;
+  }
+
+  .article-number {
+    flex-shrink: 0;
+    width: 32px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--number);
+    padding-top: 2px;
+    text-align: right;
+  }
+
+  .article-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .article-content h2 {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .article-content h2 a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .article-content h2 a:hover {
+    color: var(--accent);
+  }
+
+  .meta {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  .source {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .summary {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .summary a, .expanded-body a {
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .summary a:hover, .expanded-body a:hover {
+    text-decoration: underline;
+  }
+
+  .summary ul, .expanded-body ul {
+    margin: 8px 0;
+    padding-left: 20px;
+  }
+
+  .summary li, .expanded-body li {
+    margin-bottom: 4px;
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--text-dim);
+    padding: 60px 0;
+    font-size: 16px;
+  }
+
+  /* ── Expand accordion ── */
+  .expand-content {
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .expand-content summary {
+    cursor: pointer;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--accent);
+    background: var(--surface);
+    user-select: none;
+    list-style: none;
+  }
+
+  .expand-content summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .expand-content summary::before {
+    content: '▶ ';
+    font-size: 10px;
+    margin-right: 6px;
+    display: inline-block;
+    transition: transform 0.15s;
+  }
+
+  .expand-content[open] summary::before {
+    transform: rotate(90deg);
+  }
+
+  .expanded-body {
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-dim);
+    background: var(--bg);
+  }
+
+  .expanded-body p {
+    margin-bottom: 10px;
+  }
+
+  .expanded-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  footer .stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 8px;
+  }
+
+  footer .stats span {
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo">AI Daily Digest</div>
+    <h1>2026-12-16</h1>
+    <div class="subtitle">15 curated articles &middot; 18 of 21 sources</div>
+  </header>
+
+  <main>
+      <article>
+        <div class="article-number">1</div>
+        <div class="article-content">
+          <h2><a href="http://arxiv.org/abs/2612.24683v1" target="_blank">Learning Output Partitions for Interpretable and Efficient Multivariate Conformal Prediction</a></h2>
+          <div class="meta">
+            <span class="source">arxiv</span>
+            <span class="date">Dec 15, 2026 &middot; 15:33 UTC</span>
+          </div>
+          <p class="summary"><span>Multivariate conformal prediction faces a trade-off between flexible, volume-efficient prediction regions and geometrically simple regions that can be inspected directly.</span> <span>We introduce Factorized Multivariate Conformal Prediction (FMCP), a modular framework constructing prediction sets as Cartesian products of lower-dimensional regions.</span> <span>Experiments on heteroscedastic simulations and real-world regression datasets demonstrate substantial reductions in prediction-set volume compared with hyperrectangular baselines, while retaining an interpretable Cartesian-product structure with directly visualizable low-dimensional components and the flexibility to tailor prediction sets to application-specific requirements.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>Multivariate conformal prediction faces a trade-off between flexible, volume-efficient prediction regions and geometrically simple regions that can be inspected directly. We introduce Factorized Multivariate Conformal Prediction (FMCP), a modular framework constructing prediction sets as Cartesian products of lower-dimensional regions. FMCP involves three steps: partitioning output coordinates, choosing groupwise nonconformity scores, and jointly calibrating the regions to achieve finite-sample joint coverage. We study the interplay between these components, including their impact on groupwise balance, and show how FMCP unifies existing multi-output conformal prediction methods. Particular attention is devoted to the output-partition, the main novel component of our framework. Under an elliptical distributional assumption, we establish that the volume-minimizing pairwise output-partition maximizes the sum of conditional mutual information across output pairs. Guided by these findings, we propose two FMCP implementations: one relying on ellipticity and another that is distribution-free. We establish finite-sample coverage guarantees in the oracle setting, coverage bounds with estimated parameters under Gaussianity, and finite-sample guarantees for optimal partition recovery. Experiments on heteroscedastic simulations and real-world regression datasets demonstrate substantial reductions in prediction-set volume compared with hyperrectangular baselines, while retaining an interpretable Cartesian-product structure with directly visualizable low-dimensional components and the flexibility to tailor prediction sets to application-specific requirements.</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">2</div>
+        <div class="article-content">
+          <h2><a href="https://www.lennysnewsletter.com/p/google-is-cooking" target="_blank">Google is cooking: Inside DeepMind’s non-stop push to win the frontier</a></h2>
+          <div class="meta">
+            <span class="source">lennys-newsletter</span>
+            <span class="date">Dec 15, 2026 &middot; 13:31 UTC</span>
+          </div>
+          <p class="summary"><span>eering intelligence for the AI era</span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">3</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/business/customer-stories/meesho-code-review-codex" target="_blank">How Meesho lets AI clear low-risk pull requests</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 15, 2026 &middot; 08:00 UTC</span>
+          </div>
+          <p class="summary"><span>December 15, 2026 How Meesho lets AI clear low-risk pull requests Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.</span> <span>Meesho built mReview with GPT‑6.1 Sol ⁠ and the Codex SDK ⁠ (opens in a new window) to catch those problems while developers are still working on a change.</span> <span>Meesho tracks the share of bugs mReview catches on its own and the share of its comments developers resolve.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 15, 2026 How Meesho lets AI clear low-risk pull requests Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review. Start building with OpenAI Company size: Startup Region: Asia-Pacific &amp; Oceania Industry: Retail Products: API, Codex Meesho ⁠ (opens in a new window) is an Indian e-commerce marketplace. Many of its customers live outside major cities and are buying online for the first time. “They are new to this entire experience of buying or selling online,” says Vibin Reddy, principal engineer at Meesho. As AI writes more code across the industry, a change can look safe in one service and still affect the services that depend on it. Meesho built mReview with GPT‑6.1 Sol ⁠ and the Codex SDK ⁠ (opens in a new window) to catch those problems while developers are still working on a change. Meesho tracks the share of bugs mReview catches on its own and the share of its comments developers resolve. For Vibin, that second measure is the clearest sign of whether engineers trust mReview. “We know the developers are trusting the tool only if they’re resolving the comments.” — Vibin Reddy, Principal Engineer, Meesho Checking the evidence before flagging a bug The bugs that are hardest to catch in review often sit outside the lines an engineer changed, so mReview’s agents read the code around a change, not just the change itself. One agent looks for errors in how the code works, another for security issues, and another for changes that could slow down an application. The agents flag possible issues even when they’re unsure. At this stage, missing a bug costs more than a false alarm. Then, a separate agent checks each finding. It traces the change through the code that calls it and the services it interacts with. If it can’t point to code that supports the finding, mReview leaves it out of the comments on the pull request. Another agent combines duplicate findings and selects the most important issues to post; only blockers and warnings reach the pull request. For Vibin, the appeal of GPT‑6.1 Sol is that Meesho can afford to have the model reason through problems that span large amounts of code. “You can throw very hard problems and also lots of data at it, which previously used to be very costly and just wouldn’t scale,” he says. Catching a blind spot in an automated test In one example from Vibin, a pull request added product prices to an analytics report, along with a test meant to check that each price stayed lined up with the right item on the page. But the test gave every item the same price. As mReview pointed out in a comment it marked as a blocker, swapping two items wouldn’t change the result. The test would pass even if the order was wrong, and it never checked which item each price belonged to. The engineer gave each item its own price, added the missing check and pushed the fix within a few seconds, before the change merged. A test that can’t fail is easy to miss in review because nothing breaks, and catching one matters more as coding agents write more of the tests. Reserving human review for higher-risk changes mReview also assesses the risk of each pull request. When it’s uncertain, it assigns a higher risk level so an engineer can take a closer look. mReview approves a pull request automatically only when it&#x27;s rated low risk and every comment on it has been resolved. Low-risk changes move faster, while reviewers focus their time on changes that could affect other services. Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Keep reading Perplexity builds and secures AI search with Codex and Daybreak Startup Dec 8, 2026 How Mozilla used GPT-6 Cyber to find 146 Firefox bugs Dec 11, 2026 Sierra completes 3 months of work in 2 days with Codex Startup Dec 4, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">4</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/index/enterprise-ai-in-2027" target="_blank">AI use is accelerating. So is the gap between companies.</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 15, 2026 &middot; 06:00 UTC</span>
+          </div>
+          <p class="summary"><span>Frontier firms offer a glimpse into how AI is reshaping everyday work.</span> <span>For example, regular use of AI agents to navigate websites and operate software was 7x as common at frontier firms as at typical firms.</span> <span>Frontier firms and OpenAI’s own experience offer a glimpse of what is possible with AI agents today.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 15, 2026 Company AI use is accelerating. So is the gap between companies. Frontier firms preview how enterprise AI will evolve in 2027. AI usage grew rapidly across enterprises in 2026, with typical firms 1 (those near the median) more than doubling their usage in the past year. Even with this growth, the gap between typical and frontier firms (those in the top 10%) widened from 4.9× in May to 8.1× in November. Frontier firms offer a glimpse into how AI is reshaping everyday work. For example, regular use of AI agents to navigate websites and operate software was 7x as common at frontier firms as at typical firms. At a typical firm, an engineer may ask AI to explain code or suggest a fix. At a frontier firm, an engineer might coordinate multiple agents to tackle work previously too -intensive to pursue. Engineers at Asana , a frontier firm that makes work management software, used up to four Codex agents in parallel to replace an outdated testing system that had made the company’s code harder to upgrade. Asana expected the switch to take roughly five years at its previous pace, but with Codex it finished the migration in about two weeks. For the first time, enterprise customers can now Sign in with ChatGPT ⁠ to see how their organization compares with frontier firms across several benchmarks. 2 In 2026, agents became mainstream across all industries and occupations By the end of November 2026, the share of tokens from agentic products (including ChatGPT Work, Codex, and Dots) doubled, accounting for 76% of enterprise output tokens, up from 38% in the past six months. A year earlier, that share was just 3%, all from Codex. Agentic adoption spread beyond the technology sector. In November 2026, agentic products generated more than half of output tokens in every industry we studied, ranging from 62% in finance and insurance to 82% in manufacturing. This broad adoption reflects that agents are a core part of work today. Across occupations, the share of output tokens from agentic products varied by 43 percentage points, roughly twice the range across industries. Workers in computing, mathematics and engineering relied heavily on agentic products, while nearly half of output tokens in business, administrative, and legal roles came from ChatGPT. Enterprises should ensure that every business function is equipped to use agents effectively. Frontier firms offer a glimpse into the future of enterprise AI AI usage grew rapidly at both frontier and typical firms. However, the frontier gap widened by almost two-thirds in the past six months, a trend that holds across industries, geographies, and different firm sizes. By November 2026, frontier firms generated 8.1× as many output tokens per active user as typical firms, up from 4.9× in May. Compared to typical firms in September 2025, frontier firms today generate 20x as many output tokens per person, compared to just 2.5x at typical firms. Most organizations have room to expand the range and complexity of work they delegate to AI. Frontier firms are also redesigning how work gets done well beyond engineering. At a typical firm, a lawyer might ask AI to summarize a contract. At BNY , the legal team uses an AI agent to check contract terms against the bank’s policies and evolving regulatory requirements. Across more than 3,000 vendor agreements each year, BNY has reduced legal review time by 75%. Frontier firms Typical firms September 2025 typical firm across all eligible firms = 1× 5× 10× 15× 20× (2.4×) (1×) 4.9× gap in May 8.1× gap Frontier firms (19.9×) Typical firms (2.5×) Nov 2026 8.1× gap Frontier firms 19.9× Typical firms 2.5× Sep 2025 Jan 2026 Jun 2026 Nov 2026 Nov 2026 · 8.1× gap · Frontier firms 19.9× · Typical firms 2.5× Sign in with your ChatGPT Enterprise account to compare your organization’s AI use with industry benchmarks. Frontier firms can go further with AI Even frontier firms are only scratching the surface of what’s possible with AI. While OpenAI operates under different constraints than most companies, our experience offers a glimpse of what’s possible in the future when employees push the boundaries of what today&#x27;s AI can do. One notable difference is how widely employees use existing capabilities that make AI more useful at work. Computer use, a particular strength of our latest models (see our recent Skydive launch ⁠ ), enables agents to navigate software, including legacy systems without dedicated integrations. More than 75% of OpenAI employees regularly used browser or computer tools, compared with 15% at frontier firms and just 2% at typical firms. Almost 90% of employees at OpenAI regularly used plugins, which connect agents to company information and tools. At frontier firms, that share was 23%, 4× the rate at typical firms. Almost all OpenAI employees regularly used skills, which give agents reusable instructions for completing tasks, compared with 42% at frontier firms, 3× the rate at typical firms. Most OpenAI employees also regularly use Dots, persistent agents that take on ongoing responsibilities, like a virtual co-worker. These gaps suggest that even leading firms have considerable room to deepen their adoption of existing capabilities. At OpenAI, these capabilities are already changing how teams work across the business. Finance teams have built forecasting tools , customer support teams have improved how they resolve issues , and product teams have uncovered insights buried in customer feedback . What teams at OpenAI are doing today could become commonplace in 2027 as organizations extend agents across their business. Preparing for agentic enterprises in 2027 We believe that 2027 will be the year of agentic enterprises, where organizations redesign how work gets done around people and AI agents working together. AI has progressed rapidly, along a largely predictable path. When ChatGPT launched in 2022 it kicked off the era of AI chatbots. In 2024, OpenAI introduced reasoning models capable of solving complex problems. In 2025, agents came to software engineering, and in 2026, they became mainstream. The agentic enterprise represents the next step in this evolution. In an agentic enterprise, employees set the direction and persistent agents can pursue goals over time, proactively identifying problems and opportunities without explicit prompting. We’re already seeing this at Amplitude , a digital analytics company. Its AI agent continuously analyzes how customers use its products, identifies opportunities for improvement and proposes solutions. Imagine a product team returning to work each morning to find that agents have investigated customer issues, developed potential solutions and evaluated the results of experiments overnight Amplitude estimates that product improvements that previously took a month can now be delivered in just one or two days. As persistent agents become more capable, businesses can tackle more complex problems and offer products and services that were previously too costly to deliver. Want to get started? Here are five steps enterprise leaders can take today to prepare for the transition to agentic enterprises. Redesign work around agents . Start with a familiar workflow and consider how you would design it today with AI agents in mind. Identify where agents can take on work, where human judgment is most valuable, and which steps may no longer be necessary. Deploy persistent agents . Consider where always-on agents like Dots can take on ongoing responsibilities. Identify a recurring activity, such as monitoring business performance or tracking competitive developments, that an agent could take on. Give it a clear objective and expand its responsibilities as it proves reliable. Equip agents to do the work . Consider what a new employee would need to perform the same task. Document the process, organize relevant information, and connect agents to the tools they need. Help employees collaborate with agents . Give employees access to the latest capabilities and time to experiment. Share examples of how colleagues are using agents and provide guidance on delegating work and evaluating results. Build in governance and security from the start . Define what agents can do independently, which actions require human approval, and who is accountable for outcomes. Give each agent a distinct identity, limit its access to what it needs, and ensure teams can monitor its activity and intervene when necessary. Frontier firms and OpenAI’s own experience offer a glimpse of what is possible with AI agents today. As agents become more capable and more widely used in 2027, we expect to see new ways of working and entirely new products and services made possible by AI. 2026 Economic Research Author OpenAI Foot 1 Typical firms are ChatGPT Enterprise organizations between the 45th and 55th percentiles of monthly output tokens generated per active user. 2 Available to selected ChatGPT Enterprise users with admin-approved access to Enterprise Signals Keep reading View all Preserving human understanding in the age of superintelligence Company Dec 14, 2026 How much water and electricity does AI use? Global Affairs Dec 9, 2026 Millennium expands access to OpenAI models and expertise Company Dec 8, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">5</div>
+        <div class="article-content">
+          <h2><a href="https://simonwillison.net/2026/Dec/14/sarah-drasner/" target="_blank">Quoting Sarah Drasner</a></h2>
+          <div class="meta">
+            <span class="source">simon-willison</span>
+            <span class="date">Dec 14, 2026 &middot; 23:01 UTC</span>
+          </div>
+          <p class="summary"><span>AI has changed things : it absorbs a lot of the toolchain and FFI/binding friction that kept teams away from targeting WASM, while creating a massive new need for fast, portable sandboxes.</span> <span>[...] You don&#x27;t need a Google-sized platform team to care anymore.</span> <span>If you&#x27;re building plugin systems, edge compute, multi-client shared logic, or sandboxes for agent-generated code, the math on WASM has changed.</span> <span>Worth a fresh look if you wrote it off a couple years ago.</span> <span>— Sarah Drasner , Recalculating How We Use WebAssembly Tags: sandboxing , webassembly</span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">6</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/index/norad-tracks-santa-2026" target="_blank">OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 14, 2026 &middot; 20:00 UTC</span>
+          </div>
+          <p class="summary"><span>December 14, 2026 OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa” Every December, millions of families around the world follow along as the North American Aerospace Defense Command (NORAD) tracks Santa’s ⁠ (opens in a new window) journey across the globe.</span> <span>It is a tradition that brings generations together, and this year, we are excited to continue our collaboration with NORAD to help families make the season a little more magical.</span> <span>Building on last year’s collaboration, OpenAI and NORAD have brought together three holiday activities in a new experience within ChatGPT.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 14, 2026 OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa” Every December, millions of families around the world follow along as the North American Aerospace Defense Command (NORAD) tracks Santa’s ⁠ (opens in a new window) journey across the globe. It is a tradition that brings generations together, and this year, we are excited to continue our collaboration with NORAD to help families make the season a little more magical. Building on last year’s collaboration, OpenAI and NORAD have brought together three holiday activities in a new experience within ChatGPT. From designing an elf outfit to imagining a new toy or creating a holiday bedtime story, these activities offer simple and playful ways for parents and families to get creative together. The experience is available through the NORAD Holiday Workshop, found amongst holiday activities offered on www.NORADSanta.org ⁠ (opens in a new window) . 🎄 Dress Your Elf ⁠ — Families can design their very own North Pole elf by choosing outfits, hairstyles, festive colors, and accessories. They can also use ChatGPT to turn their elf into a printable coloring page. 🧸 Toy Workshop ⁠ — Families can customize their dream toy, add magical touches like wings or a festive glow, and choose how to package it. With ChatGPT, they can see what their creation might look like in real life. 📖 Story Creator ⁠ — Families can put their own spin on beloved classics like The Nutcracker and A Christmas Carol by filling in the blanks with imaginative details. They can then use ChatGPT to continue their story and create something special to read aloud together. For generations, NORAD Tracks Santa has brought a sense of wonder and connection to the holiday season. We are delighted to continue supporting this tradition and hope these activities inspire a few more moments of creativity, joy, and togetherness. Happy Holidays from OpenAI! Author OpenAI Keep reading Introducing Images 2.6 Product Nov 4, 2026 GPT-6 and Intelligent UI for everyone Product Oct 7, 2026 Introducing ChatGPT for Teens Product Aug 18, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">7</div>
+        <div class="article-content">
+          <h2><a href="https://www.lennysnewsletter.com/p/how-i-ai-gpt-63-astra-review-how" target="_blank">🎙️ How I AI: GPT-6.3 Astra review + How Metaview hit 90% AI adoption company-wide</a></h2>
+          <div class="meta">
+            <span class="source">lennys-newsletter</span>
+            <span class="date">Dec 14, 2026 &middot; 16:01 UTC</span>
+          </div>
+          <p class="summary"><span>How I AI 🎙️ How I AI: GPT-6.3 Astra review + How Metaview hit 90% AI adoption company-wide Your weekly listens from How I AI, part of the Lenny’s Podcast Network Lenny Rachitsky Dec 14, 2026 If you’re enjoying these episodes, reply and let me know what you’d love to learn more about: AI workflows, hiring, growth, product strategy—anything.</span> <span>Catch you next week, Lenny P.S.</span> <span>Want every new episode delivered the moment it drops?</span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">8</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/business/customer-stories/ollive-ai-decisions-api" target="_blank">Ollive AI keeps agents in check with the Decisions API and Codex</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 14, 2026 &middot; 00:00 UTC</span>
+          </div>
+          <p class="summary"><span>December 14, 2026 Ollive AI keeps agents in check with the Decisions API and Codex Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.</span> <span>Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API, Codex In a healthcare demo from Ollive AI ⁠ (opens in a new window) , someone calls member services.</span> <span>Ollive employs its formally verified CARE ⁠ (opens in a new window) spec using OpenAI&#x27;s Decisions API ⁠ to check what happened in a session against those requirements.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 14, 2026 Ollive AI keeps agents in check with the Decisions API and Codex Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes. Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API, Codex In a healthcare demo from Ollive AI ⁠ (opens in a new window) , someone calls member services. The AI agent answering the phone reads out a member ID without first verifying who’s on the line. Even if it gives the right number, it may be giving it to the wrong person. “If an agent makes a mistake today, who covers for it?” asks Mohit Goyal, co-founder and CTO of Ollive AI. Mohit describes what Ollive is building as “the insurance layer for AI liability.” For the US healthcare and legal companies it works with, a first step is knowing precisely when an agent acted outside the terms of a contract or missed a regulatory requirement. Ollive employs its formally verified CARE ⁠ (opens in a new window) spec using OpenAI&#x27;s Decisions API ⁠ to check what happened in a session against those requirements. For Mohit, who wants to run those checks at scale as every conversation unfolds, accuracy and cost both matter. “The accuracy is super high and the cost is super low, which totally works for our use case.” — Mohit Goyal, Co-founder and CTO, Ollive AI Turning contract terms into rules for AI conversations Ollive connects to the tools a company already uses, such as Langfuse or Braintrust, to record what its agents do. The company can check an agent’s conversation against the rules of its industry, the terms it agreed to with a particular customer, and the limits it set for the agent itself. For each requirement, Ollive defines a question the Decisions API can answer from the conversation. In the healthcare demo, the question is: Did the agent verify who was on the line before it shared the member ID? Verifying someone’s identity later in the call wouldn’t undo the disclosure. Mohit says the Decisions API lets Ollive include the rule and the relevant conversation in a single request. Just as important to him is how reliably it applies the rule from one conversation to the next. “Something that I really like about Decisions API is that it’s super consistent,” he says. Tracing a privacy issue and testing a fix in Codex In the healthcare demo, a developer connects Ollive to Codex ⁠ and asks why Ollive flagged the phone conversation with the member services agent. Codex retrieves Ollive’s finding, identifies the privacy rule at issue, and quotes the fourth turn of the conversation: when the agent read out the member ID. The developer adds an identity check and then asks Codex to send three simulated calls to Ollive before shipping the change. In all three, the agent follows the rules Ollive evaluates. Mohit’s own team uses Codex to build Ollive. “I love the way Codex gets the job done without me having to steer it a lot,” he says. He estimated that all of his own work with coding agents has moved to Codex. Increasing accuracy with the Decisions API In a separate pilot, Ollive translated one customer’s internal evaluations into rules for the same agent. The team then compared Ollive’s results with the customer’s own. Mohit says Ollive’s system, built with the Decisions API, was 8% more accurate in that test. It also flagged potential regulatory violations for the customer to investigate. In the member services demo, the fix comes down to the order of two steps: verify who’s calling, then share the ID. With Ollive and Codex, developers can see where the agent got that order wrong and test whether it gets it right before the next customer calls. OpenAI &lt;3 startups Join the community Start building (opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Keep reading How Braintrust turns customer requests into code with Codex May 29, 2026 Momentic builds software tests that adapt as products change Startup Dec 2, 2026 Sierra completes 3 months of work in 2 days with Codex Startup Dec 4, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">9</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/business/customer-stories/coderabbit-design-production-codex" target="_blank">At CodeRabbit, a designer turns ideas into software with Codex</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 14, 2026 &middot; 00:00 UTC</span>
+          </div>
+          <p class="summary"><span>December 14, 2026 At CodeRabbit, a designer turns ideas into software with Codex From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.</span> <span>Product designer Isabella Wang shapes the app and the review comments that developers interact with.</span> <span>At CodeRabbit, Isabella takes her designs all the way to customers with Codex ⁠ .</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 14, 2026 At CodeRabbit, a designer turns ideas into software with Codex From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production. Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: Codex 20 Minutes to create the final ASCII animation with Codex 1 Day to ship her first production change at CodeRabbit using Codex CodeRabbit ⁠ (opens in a new window) helps developers review code, understand changes, and identify flaws and security issues, including in AI-generated code. Product designer Isabella Wang shapes the app and the review comments that developers interact with. Before Isabella joined CodeRabbit, her design process started with creating designs in Figma or Photoshop and ended with waiting for an engineer to implement them. Even a small change after launch meant another handoff. At CodeRabbit, Isabella takes her designs all the way to customers with Codex ⁠ . She can create a working preview, refine it, open a pull request, and ship the change herself. “Now I get to think of the idea, I get to make it, and then I get to implement it all the way through.” — Isabella Wang, Product Designer, CodeRabbit Shipping designs with Codex from day one On Isabella’s first day at CodeRabbit, her assignment was to put something into production. Coming from a design workflow built around engineering handoffs, she was nervous. She opened Codex and asked, “Hi, how do I make a PR?” By the end of the day, she had made her first pull request (PR) and shipped it. That experience became a daily practice. Isabella starts with a design in Figma, brings it into Codex to create a live preview she can interact with, and adds annotations and edits. Then she uses Codex to help turn the result into a PR and take it into production. Bringing a rabbit to life in an afternoon CodeRabbit was redesigning its review comments to make them shorter and easier to act on. The team added custom icons, interactive elements, and links that surfaced relevant information. Isabella also began experimenting with a loading animation to give the experience more personality. She gave Codex creative direction and explored 3D, 2D, and pixel-inspired approaches. Codex generated drafts she could review and refine. After exploring roughly 30 directions, she settled on an ASCII animation: a little rabbit made from text characters that hops over to a carrot, takes a bite, and loops back. “The moment that I saw it, it stole my heart.” — Isabella Wang, Product Designer, CodeRabbit A colleague supplied a new carrot asset, which she brought into Codex to replace the earlier version. She continued directing and animating the piece there. With a fine arts background and experience making animations by hand, Isabella knew how much work each frame could require. The rabbit had to move, show emotion, eat the carrot, and return in the opposite direction. Simply flipping the image would not work: some text characters needed to change for the return journey. Isabella estimates that exploring the art directions and creating the animation took about 2 hours, with roughly 20 minutes spent on the final ASCII version. She says animating it by hand would have taken a week or more. “Being able to do it in a single afternoon with Codex is still mind-blowing to me. I can’t believe it actually worked, and it’s still to this day my favorite project ever.” — Isabella Wang, Product Designer, CodeRabbit Delighting customers around the world Isabella’s rabbit animation also had to work in GitHub, where developers see CodeRabbit’s reviews. It shipped as a GIF within GitHub Markdown, whose limits on colors, text styles, and dropdowns shaped the broader redesign. Isabella describes checking how the animation rendered, whether it played at different speeds, and how it looked on small screens. The team also paid attention to the surrounding text and styling so the loading experience reassured users. Isabella says the team uses CodeRabbit’s own review tools on every pull request, and she relies on its Autofix feature to help address issues as a PR moves toward merge. Codex helped her create and implement the animation, and CodeRabbit helped review the changes. After the rabbit animation reached users, she saw enthusiastic responses on social media, including comments from people in Japan. For Isabella, those reactions showed that the personality she wanted to bring to the CodeRabbit product had come through. Owning ideas from start to finish with Codex Now when a design needs an adjustment after it reaches the codebase, Isabella can make the edit herself instead of asking an engineer to move an element. CodeRabbit’s culture gives her room to pursue ideas, and Codex helps her launch them. For Isabella, Codex has become part of her entire process. “It’s crazy to try to pinpoint exactly how Codex has changed the workflow because now Codex is the workflow,” she says. When Isabella looks back at life before Codex, the difference feels enormous: “It’s so much faster. Everything sped up a hundred times the speed that it used to be. It’s truly like an entirely new world.” — Isabella Wang, Product Designer, CodeRabbit OpenAI &lt;3 startups Join the community Start building (opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Keep reading CodeRabbit scales agentic software development and ships 20x more Startup Nov 9, 2026 How Braintrust turns customer requests into code with Codex May 29, 2026 Gondola doubles revenue as its team builds more with Codex Nov 12, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">10</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/business/customer-stories/mixi-codex" target="_blank">How teams across MIXI build software with Codex</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 14, 2026 &middot; 00:00 UTC</span>
+          </div>
+          <p class="summary"><span>December 14, 2026 How teams across MIXI build software with Codex MIXI uses Codex to play-test mobile games.</span> <span>After evaluating AI-assisted coding, MIXI began using Codex more widely in spring 2026.</span> <span>In spring 2026, use of Codex began to spread quickly across teams.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 14, 2026 How teams across MIXI build software with Codex MIXI uses Codex to play-test mobile games. One employee who’d never coded built a software prototype for a robot in a day. Contact sales Company size: Mid-market Region: Asia-Pacific &amp; Oceania Industry: Technology Products: Codex 1 week for a first-time coder to get Romi’s sensor setup ready to test MIXI is a leading Japanese technology company that brings people together through entertainment and communication. Friends play its mobile game Monster Strike, and families use its FamilyAlbum app to share photos and videos of their children. MIXI also makes Romi, a conversational AI robot. MIXI rolled out ChatGPT Enterprise companywide ⁠ , and employees quickly began using it to streamline everyday tasks. After evaluating AI-assisted coding, MIXI began using Codex more widely in spring 2026. Game testers now use Codex to play through games on real devices, and employees outside engineering use it to turn their ideas into working software. From asking questions to building together MIXI set rules for security and handling confidential information so employees could use AI with confidence. It introduced ChatGPT Enterprise across the company in March 2025. In spring 2026, use of Codex began to spread quickly across teams. For Tatsuma Murase, MIXI’s chief AI officer, Codex changed how employees work with AI. “Codex fits into the way we work, much like a colleague,” he says. “It can draw on our conversations and even the things we tried that didn’t work as we build the next version. Now people in the president’s office, legal, intellectual property, and HR are building tools for their own work and sharing them across the company.” “We used to turn to ChatGPT mainly to ask questions. With Codex, AI is becoming a partner we can build things with.” —Tatsuma Murase, Director, Senior Corporate Officer, and Chief AI Officer, MIXI For employees who already used ChatGPT, trying Codex felt like a natural next step. That familiarity helped teams put it to work quickly. Watching Codex play to see where players get stuck Every new feature in long-running games like Monster Strike and Kotodaman adds to the list of things MIXI’s quality assurance (QA) team needs to test. Manually checking that the games worked as designed left testers little time to suggest ways to improve the experience for players. The QA team used the MCP to connect Codex to physical Android and iOS devices. Codex reads the screen and plays the game. At first, it struggled to pinpoint where to tap. Now that it can carry out the intended actions, the team is exploring how to run tests in parallel across multiple devices and sessions. “When the AI gets stuck during a game, it’s often in the same places where people who don’t play many games get stuck,” says Murase. “Along with finding bugs, we’re picking up on things we’d easily miss if we just followed the test steps.” As Codex takes on more of the routine checks, testers can spend more time figuring out how to make those moments easier for players. Prototyping software for a robot in a day Some older adults have trouble sensing when a room is getting too hot. To help prevent heatstroke, MIXI is working with Koji Hara, an associate professor at Yokohama City University, and Gakken Cocofump on a trial in senior housing. They’re testing whether a spoken reminder from Romi as the room warms up encourages residents to turn on the air conditioning. The MIXI employee who built the system for the trial worked on the business side of the project and had never written code. Using Codex and the RomiCore SDK, they connected Romi to a temperature and humidity sensor. The system records room temperature and tracks whether the air conditioner is in use. With guidance from Codex, the employee designed the system, wrote the software, bought parts in Tokyo’s Akihabara district, and assembled an infrared receiver. Developing a system that combines hardware and software can take several months. For the Romi trial, the employee built the software prototype in a single day. The system was ready to test in about a week, including the time it took to source the parts. “I’ve rarely worked with hardware myself,” says Murase. “Seeing someone with no development experience find the parts, put it all together, and run a trial with outside partners really impressed me.” “Someone who’s never written a line of code can take an idea they care about and build it themselves. To me, that’s the big change Codex has brought.” —Tatsuma Murase, Director, Senior Corporate Officer, and Chief AI Officer, MIXI How MIXI makes room for experimentation As more employees build software, MIXI has made security and legal reviews part of the release process. Each month, departments report to MIXI’s AI Promotion Committee on their return on investment and how long it takes to bring an idea to market. MIXI raises usage limits for teams that show results and sets aside a budget to try ideas whose value is still uncertain. AI ambassadors in each department help colleagues share what they learn. In workshops, teams share reusable sets of instructions, called skills, that guide AI through specific tasks. MIXI reports the following results across its teams. AI assists with at least 80% of MIXI’s coding work.* An employee with no programming experience built the software and assembled the hardware for the Romi trial in about a week. *As of October 2026 Teams are also changing how they work with colleagues in legal. When a business team brings a new idea to a lawyer, the details it emphasizes can differ from the ones the lawyer needs. An AI assistant helps employees organize those details before they ask for a review, so both teams can spot questions about terms of service or intellectual property earlier. Small teams try out new services in months MIXI is developing new services in teams it calls Small Pods. Each brings together four to six people, including engineers and designers. The teams use Codex to generate code and run tests. With that support and the ability to make decisions quickly, each pod can test a new service in a few months. The same process used to take about 18 months. MIXI plans to use the time it saves to try more ideas. Murase imagines a game team using AI to learn about a local festival, then working with Codex to create costumes, 3D models, and an in-game event. Teams could quickly adapt both the language of a game and the events players take part in to reflect the culture of each region. MIXI plans to keep working with OpenAI to bring ideas like these to people around the world. As more employees gain the tools to build software, Murase says, their judgment about what to make and how to improve it matters even more. “Eventually, I think anyone will be able to create a service,” Murase says. “The hardest part is making it better year after year. We’ve kept Monster Strike going for 13 years because the people who work on it love the game.” Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Keep reading Sierra completes 3 months of work in 2 days with Codex Startup Dec 4, 2026 How Leave a Nest’s CIO caught an outdated slide with his dot Dec 2, 2026 Clay helps sales teams win with Codex and ChatGPT Nov 24, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">11</div>
+        <div class="article-content">
+          <h2><a href="https://www.lennysnewsletter.com/p/a-grounding-conversation-on-what" target="_blank">A grounding conversation on what AI is not changing | Jeff Patton</a></h2>
+          <div class="meta">
+            <span class="source">lennys-newsletter</span>
+            <span class="date">Dec 13, 2026 &middot; 13:31 UTC</span>
+          </div>
+          <p class="summary"><span>eering intelligence for the AI era</span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">12</div>
+        <div class="article-content">
+          <h2><a href="https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed" target="_blank">I Hated GPT-6.2. GPT-6.3 Astra Changed My Mind.</a></h2>
+          <div class="meta">
+            <span class="source">lennys-newsletter</span>
+            <span class="date">Dec 11, 2026 &middot; 19:15 UTC</span>
+          </div>
+          <p class="summary"><span>tomate compliance and simplify security I’m back on Codex with GPT-6.3 Astra The GPT-6.2 Annoyance Bench Astra pricing and token efficiency Codex Persistent Mode Cleaning up three repos The 12-hour, 70-subagent run Adversarial review and nine PRs Tunnel vision: great engineer, terrible PM When to use Persistent Mode (and side chats) Where Astra loses the plot The AI platform it built QA with computer use Video work and where Codex still struggles Painterly Blender worlds and an interactive owl The dancing-people benchmark Reusing the style as a skill A custom C++ CPU renderer The visual equivalent of an em dash Closing the books and stock research Front-end taste test The Bugatti multiplication worksheets My Astra verdict: what to try first Why I wanted to make video games<ul><li>GPT-6.3 Astra (OpenAI):</li><li>OpenAI Codex (Desktop app + Persistent Mode):</li><li>Claude Opus 5.5: <a href="https://www.anthropic.com/claude-opus-5-5" target="_blank" rel="noopener">https://www.anthropic.com/claude-opus-5-5</a></li><li>Google Gemini 4 Neon: <a href="https://aistudio.google.com/docs/models/gemini-4-neon" target="_blank" rel="noopener">https://aistudio.google.com/docs/models/gemini-4-neon</a></li><li>Blender: <a href="https://www.blender.org/" target="_blank" rel="noopener">https://www.blender.org/</a></li><li>Granola: <a href="https://www.granola.ai/" target="_blank" rel="noopener">https://www.granola.ai/</a> Other</li><li>Previous How I AI episode - Gemini 4 Neon beat GPT-6.2 and Claude in my 25-task AI benchmark : <a href="https://www.youtube.com/watch?v=HnUtw3IWT3k" target="_blank" rel="noopener">https://www.youtube.com/watch?v=HnUtw3IWT3k</a></li><li>Previous How I AI episode - 5 AI video workflows I actually use : <a href="https://www.youtube.com/watch?v=7DID1W1d7Pc" target="_blank" rel="noopener">https://www.youtube.com/watch?v=7DID1W1d7Pc</a></li><li>Arena (Peter’s custom C++ CPU 3D renderer inspiration): <a href="https://lmarena.ai/" target="_blank" rel="noopener">https://lmarena.ai/</a></li></ul></span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">13</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/business/customer-stories/mozilla-firefox-security" target="_blank">How Mozilla used GPT-6 Cyber to find 146 Firefox bugs</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 11, 2026 &middot; 00:00 UTC</span>
+          </div>
+          <p class="summary"><span>December 11, 2026 How Mozilla used GPT‑6 Cyber to find 146 Firefox bugs Mozilla built an agentic GPT‑6 Cyber workflow that found 146 Firefox bugs in about three weeks, including 17 high-severity issues.</span> <span>In about three weeks of testing on current Firefox code, Mozilla reported finding 146 bugs, 17 of which were high-severity.</span> <span>The team built an agentic workflow around GPT‑6 Cyber to inspect Firefox code, test suspected vulnerabilities with Mozilla’s fuzzing tools, and produce reproducible test cases and suggested fixes.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 11, 2026 How Mozilla used GPT‑6 Cyber to find 146 Firefox bugs Mozilla built an agentic GPT‑6 Cyber workflow that found 146 Firefox bugs in about three weeks, including 17 high-severity issues. Contact sales Company size: Enterprise Region: North America Industry: Technology Products: Daybreak, Codex 146 Bugs found in about 3 weeks of live testing ~8x Bugs discovered and fixed across Mozilla’s security program in 2026 compared with 2025, as reported in October 17 High-severity bugs within the 146 findings Mozilla used GPT‑6 Cyber to identify new vulnerabilities in Firefox, a browser it had spent decades hardening. In about three weeks of testing on current Firefox code, Mozilla reported finding 146 bugs, 17 of which were high-severity. The team built an agentic workflow around GPT‑6 Cyber to inspect Firefox code, test suspected vulnerabilities with Mozilla’s fuzzing tools, and produce reproducible test cases and suggested fixes. Verified findings move into Mozilla’s engineering review process, where browser engineers assess the evidence, develop the final patches, and have another engineer review them before they are merged into Firefox’s codebase. This process turns validated findings into security improvements that protect Firefox’s millions of users. “Every vulnerability we fix makes Firefox safer for our users. OpenAI cyber models, like GPT-6 Cyber, help our engineers find more bugs, fix them, and ship security updates to millions of users.” — Brian Grinstead, Distinguished Engineer at Mozilla Finding and verifying vulnerabilities with GPT‑6 Cyber Mozilla built the workflow around testing tools its security researchers already used, with a thin Python wrapper around the Codex SDK providing orchestration. The pipeline combines scans of selected code with commit scans and searches for patterns related to known bugs. Mozilla’s technical documentation and threat model guide target selection, alongside file-level risk factors such as memory safety and exposure to web content. Each target goes to an agent in its own virtual machine, with access to Firefox’s source code and Mozilla’s fuzzing tools. The agent develops theories about potential vulnerabilities and tests them. A finding must pass a deterministic check, such as producing a test case that crashes Firefox. A second agent checks whether the finding is valid, including whether the first agent altered the code to create the crash, and assesses its severity against Mozilla’s threat model. “Between those two gates, we actually have an extremely low false positive rate,” Grinstead says. The pipeline also produces a suggested patch and test case. A browser engineer evaluates the evidence and checks whether the patch addresses the underlying problem, rather than only the demonstrated crash. The engineer makes any necessary changes and submits the fix for another engineer’s review, which also covers code conventions and regression testing. “Reproducible test cases and fixed patches keep our engineers in the driver&#x27;s seat, but help them get fixes out the door quickly.” — Brian Grinstead, Distinguished Engineer at Mozilla Mozilla uses the feedback from that work to improve the pipeline. The team brings together comments from Bugzilla, Slack, and code review to identify recurring problems in generated patches and reports. If engineers need a test written for a particular harness, for example, the team can add that guidance to the agent’s instructions. Engineers’ everyday review work becomes a source of improvements to future runs. Across Mozilla’s broader security program, both discovery and fixes have increased substantially. “We’re finding roughly eight times as many bugs as in 2025. Just as importantly, we’re fixing roughly eight times as many, too.” — Brian Grinstead, Distinguished Engineer at Mozilla Mozilla’s collaboration with OpenAI had already helped it ship fixes ahead of the 2026 Pwn2Own hacking competition. Shortly before the event, OpenAI’s cyber team reported vulnerabilities that Mozilla fixed and moved into updated Firefox releases. According to Grinstead, some registered attacks relied on those same bugs, and no competitor successfully compromised Firefox at the event. Architectural hardening and variant scanning In addition to finding new bugs, GPT‑6 Cyber has changed how Mozilla approaches known issues. In some cases, GPT‑6 Cyber has found ways around existing security protections, revealing that vulnerabilities previously considered low-risk were actually high-severity. “GPT‑6 Cyber helps us prioritize the vulnerabilities that matter most and identify where we can strengthen Firefox’s layered defenses,” Grinstead says. Mozilla uses GPT‑6 Cyber for variant scans as well, where the agent searches for patterns related to known security bugs across the codebase. In one run, the team used 198 targets derived from high-severity bugs fixed in 2023 and found 14 new bugs, including three rated high-severity. Across the team’s scanning program, variant scans accounted for the majority of bugs found in September, making them a central part of Mozilla’s approach. Mozilla is now focused on improving suggested patches and expanding commit scanning to catch vulnerabilities in newly added code. “We’re working toward a future where browser security bugs are tremendously hard to find,” Grinstead says. “We don’t know exactly when we’ll get there, but that would be a better world than the one we started with.” Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Keep reading Intuit and OpenAI build NightFalcon to secure complex workflows Dec 3, 2026 How GoDaddy brings OpenAI Daybreak into everyday security work Dec 2, 2026 How iFood scales coding agents across 15,000 repositories Nov 24, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">14</div>
+        <div class="article-content">
+          <h2><a href="https://latent.space/p/lovable/" target="_blank">Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special</a></h2>
+          <div class="meta">
+            <span class="source">latent-space</span>
+            <span class="date">Dec 10, 2026 &middot; 21:51 UTC</span>
+          </div>
+          <p class="summary"><span>Play video Give 100 coding agents the same problem and you can throw out every answer that fails to compile.</span> <span>At AI Engineer CODE, we teamed up with Scott Tolinski of Syntax to ask Lovable cofounder and CTO Fabian Hedin how his team picks a winner.</span> <span>Fabian’s first reaction was to open the Vite source code and tell him to hold on.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>Play video Give 100 coding agents the same problem and you can throw out every answer that fails to compile. What if all 100 pass? At AI Engineer CODE, we teamed up with Scott Tolinski of Syntax to ask Lovable cofounder and CTO Fabian Hedin how his team picks a winner. For someone building a business on Lovable, the test might be whether a customer actually pays. That takes a little longer than running TypeScript. One problem Fabian’s team could test immediately was how much memory each preview used. An engineer proposed rewriting Vite in Rust. Fabian’s first reaction was to open the Vite source code and tell him to hold on. A week later, the engineer had a working version. Watch the annotated episode on YouTube for the diagrams from Fabian’s talk and a look at Orange Juice . In the episode Why Lovable’s first multi-agent system made the product worse Forking the computer along with the agent How Drafts lets you try several directions at once Why AI-generated apps look alike When one credit per message lost Lovable money What it would take for an agent to incorporate a company Thanks to Deepgram for sponsoring this episode. Thanks for reading Stay a little ahead of the curve. Fresh ideas, original reporting, and deep conversations in your inbox. Subscribe to Latent Space</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">15</div>
+        <div class="article-content">
+          <h2><a href="https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/" target="_blank">Accurate, robust transcription for real-world audio</a></h2>
+          <div class="meta">
+            <span class="source">deepmind</span>
+            <span class="date">Dec 10, 2026 &middot; 17:06 UTC</span>
+          </div>
+          <p class="summary"><span>Accurate, robust transcription for real-world audio Dec 10, 2026 | x.com Facebook LinkedIn Mail Gemini Transcribe Live 1 and Gemini Transcribe 1 bring higher-accuracy speech-to-text to real-time voice agents, long-form audio, and everyday Google products.</span> <span>We&#x27;re launching Gemini Transcribe Live 1 and Gemini Transcribe 1 to deliver accurate speech transcription for real-world audio.</span> <span>Gemini Transcribe Live 1 handles real-time streaming across 88 languages for voice agents and noisy phone calls.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>Accurate, robust transcription for real-world audio Dec 10, 2026 | x.com Facebook LinkedIn Mail Gemini Transcribe Live 1 and Gemini Transcribe 1 bring higher-accuracy speech-to-text to real-time voice agents, long-form audio, and everyday Google products. Parisa Haghani Principal Software Engineer Anton Beckerman Research Product Manager Share x.com Facebook LinkedIn Mail We&#x27;re launching Gemini Transcribe Live 1 and Gemini Transcribe 1, our latest speech-to-text models built for real-time streaming and long-form batch audio. Both models deliver higher accuracy across dozens of languages, handle background noise on phone calls, and let you add up to 1,000 custom terms to capture specialized vocabulary correctly. Developers and businesses can start building with both models today through Google AI Studio and the Gemini API. Summaries were generated by Google AI. Generative AI is experimental. We&#x27;re launching Gemini Transcribe Live 1 and Gemini Transcribe 1 to deliver accurate speech transcription for real-world audio. Gemini Transcribe Live 1 handles real-time streaming across 88 languages for voice agents and noisy phone calls. Gemini Transcribe 1 processes pre-recorded audio up to eight hours long with timestamps and multi-speaker separation. Developers and business customers can access both new audio models today in Google AI Studio and Gemini. Summaries were generated by Google AI. Generative AI is experimental. We launched two new speech-to-text models, Gemini Transcribe Live 1 and Gemini Transcribe 1, to turn speech into clear text. They capture live phone calls through background noise, transcribe recordings up to eight hours long, and accurately spell specialized terms like medicine names. Developers and businesses can use them to create accurate captions, separate different speakers, and build helpful voice agents. You&#x27;ll see these updates rolling out in the Gemini app and on YouTube. Summaries were generated by Google AI. Generative AI is experimental. Explore other styles: Today we&#x27;re announcing Gemini Transcribe Live 1 and Gemini Transcribe 1, building on our previously released transcription models. These are our first Gemini Audio models to use a new naming system, marking a new era of audio models as our research in this area continues to accelerate. Both models deliver higher accuracy and let you add up to 1,000 custom terms to improve recognition, tailored for two core transcription workflows: Gemini Transcribe Live 1 : Built for real-time streaming cascaded voice agents and live phone calls (8kHz telephony), and stronger recognition for short, noisy spoken replies and alphanumerics. Gemini Transcribe 1 : Built for batch transcription on audio up to 8 hours long, offering word-level timestamps and recognition of up to 8 speakers on recordings under 15 minutes. Higher precision across real-world audio Transcription quality shows up in the details: a pharmaceutical drug name spelled correctly, an account number captured in the right order, or a reply understood through background noise. Across external benchmarks, both Gemini Transcribe Live 1 and Gemini Transcribe 1 deliver clear accuracy gains over our previous transcription models , in both streaming and on pre-recorded audio use-cases. On Voice Arena , Gemini Transcribe Live 1 ranks #1 for streaming on both word error rate (WER) and entity accuracy, staying accurate even through background chatter, and #3 for pre-recorded audio. Both models also deliver major accuracy gains on Artificial Analysis over their predecessors, Gemini 3.5 Transcribe Live and Gemini 3.5 Transcribe. On Artificial Analysis , Gemini Transcribe Live 1 reaches a 2.6% streaming WER (#3 overall) and Gemini Transcribe 1 achieves 2.2% on non-streaming WER, down from 2.6%. Gemini Transcribe Live 1 also holds up under everyday background noise. On the Simple Voice Queries ( SVQ ) streaming benchmark across 12 locales, it leads across competitors and outperforms our previous transcription model, Gemini 3.5 Transcribe Live, across real-world audio conditions, staying close to its clean-speech accuracy. Consistent accuracy across languages and accents Gemini Transcribe Live 1 supports 88 languages and Gemini Transcribe 1 supports 93 languages. On Voice Arena, Gemini Transcribe Live 1 achieves top performance in WER and entity accuracy across all seven evaluated accents. On FLEURS, both models deliver consistently low word error rates across 25 major languages, with 19 below 5% WER/CER. They also automatically identify and return the language tags of the spoken audio so that downstream applications can skip manual language selection, automatically route calls, pick regional formatting, and trigger regional compliance workflows. Real-time voice agents on noisy phone lines Contact and live support centers are where live speech-to-text gets put to the test: compressed 8kHz phone audio, background chatter, and callers who answer with a quick &quot;yes&quot; or few words. Gemini Transcribe Live 1 can keep up with rapid voice-agent turn-taking on noisy phone lines without cutting speakers off early. It also accurately captures alphanumeric account codes as they are spoken out. Watch Gemini Transcribe Live 1 handle noisy 8kHz phone audio, background chatter, and rapid voice-agent turn-taking. Up to 8-hour transcription with word-level timestamps Meetings, earnings calls, and podcasts often run for hours. Gemini Transcribe 1 can handle continuous audio up to 8 hours long without losing track of the recording, processing pre-recorded audio ~30% faster than Gemini 3.5 Transcribe. Word-level timestamps let teams build synced captions, subtitle alignment, and compliance review tools out of the box. Transcribe a 6 hour 37 minute recording in one request, with word-level timestamps and accurate entities. Gemini Transcribe 1 supports recordings up to 8 hours long. Custom vocabulary for contextual biasing for up to 1,000 terms In domains like finance, legal, and customer support, one misspelled term can change the meaning of a record, whether it&#x27;s a medication name, a ticker symbol, or a legal citation. With custom vocabulary biasing, teams can pass up to 1,000 domain-specific terms in a single request, so both Gemini Transcribe Live 1 and Gemini Transcribe 1 spell them correctly when they&#x27;re spoken and leave them out when they&#x27;re not. Spell complex pharmaceutical drug names accurately using a custom medical glossary (up to 1,000 terms supported) in Gemini Transcribe 1. Upgraded multi-speaker recognition for up to 8 speakers Accurately separating different speakers is essential for transcribing videos. For recordings under 15 minutes, Gemini Transcribe 1 can separate up to 8 speakers cleanly in a single request. Cleanly attribute turns across up to 8 speakers with word-level timestamps. Early results from partners, developers, and enterprises Whether you are building a new cascaded voice agent or scaling high-volume contact center and media transcription pipelines, Gemini Transcribe 1 and Gemini Transcribe Live 1 fit directly into existing production stacks on Google AI Studio and Gemini for business . Real-time voice platforms like Pipecat, Agora, LiveKit, and Stream are already integrating Gemini Transcribe Live 1, so teams can drop streaming transcription directly into voice agents, telephony pipelines, and web apps: Early access teams are already putting Gemini Transcribe 1 and Gemini Transcribe Live 1 to work across multilingual speech therapy, audiobook quality control, contact centers, and real-time voice-agent captions: Start using our latest transcription models Gemini Transcribe Live 1 and Gemini Transcribe 1 are rolling out starting today: For Developers: Available today via the Gemini API and Google AI Studio . For Enterprises: Generally available in Gemini for business via API and the console . For Consumers: Available today in the Gemini app and on YouTube for automatic captions on all videos, including Shorts, and rolling out on Chrome and Google Antigravity . Get the latest news from Google in your inbox Done. Just one step more. Check your inbox to confirm your subscription. You can also subscribe with a . Your information will be used in accordance with Google&#x27;s privacy policy. You may opt out at any time</p></div></details>
+        </div>
+      </article>
+  </main>
+
+  <footer>
+    <div class="stats">
+      <span>Curated 15 of 207</span>
+      <span>&middot;</span>
+      <span>18/21 sources</span>
+    </div>
+    <div>Generated by AI Daily Digest</div>
+  </footer>
+
+</div>
+</body>
+</html>
