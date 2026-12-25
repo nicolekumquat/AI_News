@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Daily Digest - 2026-12-25</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --border: #2a2d3a;
+    --text: #e1e4ed;
+    --text-dim: #8b8fa3;
+    --accent: #6c8cff;
+    --accent-glow: #4a6bff;
+    --number: #3d4260;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont,
+                 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header .logo {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  header h1 {
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+
+  header .subtitle {
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  .cache-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text-dim);
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+
+  /* ── Articles ── */
+  article {
+    display: flex;
+    gap: 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  article:last-child {
+    border-bottom: none;
+  }
+
+  .article-number {
+    flex-shrink: 0;
+    width: 32px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--number);
+    padding-top: 2px;
+    text-align: right;
+  }
+
+  .article-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .article-content h2 {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .article-content h2 a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .article-content h2 a:hover {
+    color: var(--accent);
+  }
+
+  .meta {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  .source {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .summary {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .summary a, .expanded-body a {
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .summary a:hover, .expanded-body a:hover {
+    text-decoration: underline;
+  }
+
+  .summary ul, .expanded-body ul {
+    margin: 8px 0;
+    padding-left: 20px;
+  }
+
+  .summary li, .expanded-body li {
+    margin-bottom: 4px;
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--text-dim);
+    padding: 60px 0;
+    font-size: 16px;
+  }
+
+  /* ── Expand accordion ── */
+  .expand-content {
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .expand-content summary {
+    cursor: pointer;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--accent);
+    background: var(--surface);
+    user-select: none;
+    list-style: none;
+  }
+
+  .expand-content summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .expand-content summary::before {
+    content: '▶ ';
+    font-size: 10px;
+    margin-right: 6px;
+    display: inline-block;
+    transition: transform 0.15s;
+  }
+
+  .expand-content[open] summary::before {
+    transform: rotate(90deg);
+  }
+
+  .expanded-body {
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-dim);
+    background: var(--bg);
+  }
+
+  .expanded-body p {
+    margin-bottom: 10px;
+  }
+
+  .expanded-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  footer .stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 8px;
+  }
+
+  footer .stats span {
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo">AI Daily Digest</div>
+    <h1>2026-12-25</h1>
+    <div class="subtitle">15 curated articles &middot; 18 of 21 sources</div>
+  </header>
+
+  <main>
+      <article>
+        <div class="article-number">1</div>
+        <div class="article-content">
+          <h2><a href="https://latent.space/p/greptile/" target="_blank">The Death of Human Code Review? — Greptile CEO Daksh Gupta</a></h2>
+          <div class="meta">
+            <span class="source">latent-space</span>
+            <span class="date">Dec 24, 2026 &middot; 19:22 UTC</span>
+          </div>
+          <p class="summary"><span>Play video Greptile’s customers gave the bot permission to merge pull requests before Greptile did.</span> <span>We sat down with Daksh Gupta (@dakshgup) , cofounder and CEO of Greptile , to ask which changes he’d let through today.</span> <span>On its own Validation Bench , Greptile reports that the $1 Base review caught 69.8% of severe and critical bugs.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>Play video Greptile’s customers gave the bot permission to merge pull requests before Greptile did. The people who built it knew all the ways it could be wrong. If you can, watch the annotated episode on YouTube to see Daksh’s slides, the review comments and Greptile’s flash mob at AI Engineer World’s Fair. We sat down with Daksh Gupta (@dakshgup) , cofounder and CEO of Greptile , to ask which changes he’d let through today. His answer depends a lot on whether the diff touches billing. The first review bot was a customer project In the summer of 2024, a developer at a London medtech company used Greptile’s API to review PRs. By the end of the year, review bots accounted for most of the API usage. Then customers started wiring the reviewer back into their coding agents. Greptile would flag a bug, the agent would push a fix, and Greptile would check again. After watching customers build that loop, the team shipped it as Grep Loop . What does a bad comment cost? A human can roll their eyes at a nitpick and move on. An agent might dutifully rewrite working code. That changes how you’d score a reviewer. How many of those suggestions were worth acting on? Recall. If you turn down reasoning to get an $8 review down to 50 cents, which bugs slip through? Independence. Will a second agent catch the mistake the first one made? Since we recorded, Greptile released v6 . On its own Validation Bench , Greptile reports that the $1 Base review caught 69.8% of severe and critical bugs. We cover the new numbers in the intro. Further reading · How to Build a Code Review Agent · Greptile’s $50M Series B · How to Kill the Code Review Thanks to our sponsor GiveDirectly , which sends cash directly to families living in poverty so they can decide how to use it. Chapters 00:00 Cold open 00:44 Greptile v6 and Validation Bench 02:25 GiveDirectly · sponsor 03:57 Daksh Gupta on validating code 05:23 Independent review 08:11 Precision &amp; cost 10:28 What counts as a bug? 12:01 The first prototype 14:36 The customer pivot 18:14 Finding pull 22:48 Benchmark’s bet 27:57 Picking a winner 32:29 The agent rewrite 37:40 Codebase context 40:44 A semantic cache 44:08 Tools for agents 46:20 Build vs. buy 49:39 Measuring quality 53:06 Competing with labs 55:43 Buying inference 58:51 Pricing &amp; auto-merge 1:01:34 Author intent 1:04:21 Series B 1:06:41 Scaling engineering 1:10:36 Teams of agents 1:13:28 Grep Loop 1:15:21 Software factories 1:17:33 Security checks 1:19:02 Making work fun 1:21:46 Beyond coding Thanks for reading Stay a little ahead of the curve. Fresh ideas, original reporting, and deep conversations in your inbox. Subscribe to Latent Space</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">2</div>
+        <div class="article-content">
+          <h2><a href="http://arxiv.org/abs/2612.41435v1" target="_blank">Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure</a></h2>
+          <div class="meta">
+            <span class="source">arxiv</span>
+            <span class="date">Dec 24, 2026 &middot; 18:57 UTC</span>
+          </div>
+          <p class="summary"><span>Hard research problems are solved over the long term.</span> <span>A question is posed, partial results accumulate over years, and the line of research ends only when the question is closed.</span> <span>Together, these results span every stage of a line of research, from the first idea to closure.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>Hard research problems are solved over the long term. A question is posed, partial results accumulate over years, and the line of research ends only when the question is closed. Agents built on large language models can now prove research-level theorems, but one agent covers only a short part of such a line: its judgment degrades over a long session, and its work ends with the session. Here we present Ramulus, a multi-agent system for sustained research. Ramulus keeps each line of research in a tree of claims that an ordinary program maintains, so the research continues from one agent to the next and from one campaign to the next. Ramulus determined the worst-case stretch factor of planar Delaunay triangulations, a problem that had been open for nearly four decades. The best known bounds were 1.5932 from below and 1.5949 from above. Ramulus proved in two different ways that the value is exactly 1.5934986... The first proof took two campaigns: one found a candidate for the exact value, together with constructions that approach it from below, and the next started from its claims and proved the value. The second proof works directly on the triangulations, without the chains of disks through which the best bounds had been proved since 2011. We have checked both proofs, and their numerical steps are verified with interval arithmetic. Ramulus also starts lines of research. From one paragraph that describes a topic, it poses research questions and assesses the impact, novelty and feasibility of each question after a first attempt to answer it. A campaign on one of these questions produced a complete study that certifies, query by query, what a dense retrieval index cannot retrieve. Together, these results span every stage of a line of research, from the first idea to closure.</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">3</div>
+        <div class="article-content">
+          <h2><a href="http://arxiv.org/abs/2612.41079v1" target="_blank">Cross-conformal Gaussian process regression with locally adaptive prediction intervals for reliable data-driven electric motor design</a></h2>
+          <div class="meta">
+            <span class="source">arxiv</span>
+            <span class="date">Dec 24, 2026 &middot; 14:50 UTC</span>
+          </div>
+          <p class="summary"><span>This work combines Gaussian process (GP) regression with cross-conformal prediction based on the CV+ method, including its jackknife+ specialization, which guarantees distribution-free, finite-sample coverage while using all data for training and calibration.</span> <span>Applied to data-driven modeling and design screening of traction motors, cross-conformal intervals empirically attain the target coverage in both guarantee-preserving settings, whereas GP credible intervals undercover.</span> <span>In design screening, it typically reduces either wrong admissions or undecided designs, compared with GP credible intervals and standard-deviation scaling.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>Surrogate models replace expensive simulations in electric motor design, making their predictive uncertainty a reliability concern. This work combines Gaussian process (GP) regression with cross-conformal prediction based on the CV+ method, including its jackknife+ specialization, which guarantees distribution-free, finite-sample coverage while using all data for training and calibration. For locally adaptive intervals, nonconformity scores are normalized by either the GP predictive standard deviation or a learned scale function trained on nested cross-validation residuals. The coverage guarantee holds for hyperparameters estimated either independently of the training data, which enables closed-form fold-out expressions but reserves part of the data for tuning, or per fold, which is tractable only for CV+ with few folds. We prove that, for independently estimated hyperparameters and studentized residuals, jackknife+ coincides with full conformal prediction, improving its coverage guarantee. Applied to data-driven modeling and design screening of traction motors, cross-conformal intervals empirically attain the target coverage in both guarantee-preserving settings, whereas GP credible intervals undercover. Given a few hundred training designs and refitted hyperparameters, the learned scale function yields substantially more efficient intervals and improved local coverage. In design screening, it typically reduces either wrong admissions or undecided designs, compared with GP credible intervals and standard-deviation scaling.</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">4</div>
+        <div class="article-content">
+          <h2><a href="https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why" target="_blank">How Microsoft fixed Copilot, and why context beats smarter models | Jacob Andreou (Microsoft)</a></h2>
+          <div class="meta">
+            <span class="source">lennys-newsletter</span>
+            <span class="date">Dec 23, 2026 &middot; 13:02 UTC</span>
+          </div>
+          <p class="summary"><span>orest Teaser What social apps taught Jacob about AI products How Microsoft improved Copilot’s quality Why powerful models aren’t used more at work Why models and form factors need each other Why context may matter more than IQ Why tools alone don’t change how people work Why Microsoft put Office inside Copilot Developers as the “frontier persona” Copilot Code for non-developers How to design an AI coworker Why AI characters have to do real work<ul><li>Microsoft Copilot: <a href="https://www.microsoft.com/en-us/copilot" target="_blank" rel="noopener">https://www.microsoft.com/en-us/copilot</a></li><li>Autopilot: <a href="https://learn.microsoft.com/en-us/copilot/autopilot/overview" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/copilot/autopilot/overview</a></li><li>Copilot Code: <a href="https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/copilot-code-make-the-power-of-coding-accessible-to-everyone/4562358" target="_blank" rel="noopener">https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/copilot-code-make-the-power-of-coding-accessible-to-everyone/4562358</a></li><li>Work IQ: <a href="https://www.microsoft.com/en-us/copilot/features/work-iq" target="_blank" rel="noopener">https://www.microsoft.com/en-us/copilot/features/work-iq</a></li><li>Claude Code: <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">https://claude.com/product/claude-code</a></li><li>OpenClaw: <a href="https://openclaw.ai" target="_blank" rel="noopener">https://openclaw.ai</a></li><li>Claude Fable: <a href="https://www.anthropic.com/claude/fable" target="_blank" rel="noopener">https://www.anthropic.com/claude/fable</a></li><li>GPT-6.3 Astra: <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">https://openai.com/index/introducing-gpt-6-3-astra/</a> Other</li><li>Meet Mico, Microsoft’s AI version of Clippy | The Verge: <a href="https://www.theverge.com/news/804106/microsoft-mico-copilot-ai-assistant-clippy" target="_blank" rel="noopener">https://www.theverge.com/news/804106/microsoft-mico-copilot-ai-assistant-clippy</a></li></ul></span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">5</div>
+        <div class="article-content">
+          <h2><a href="https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-in-2026" target="_blank">The Pragmatic Engineer in 2026</a></h2>
+          <div class="meta">
+            <span class="source">pragmatic-engineer</span>
+            <span class="date">Dec 23, 2026 &middot; 13:02 UTC</span>
+          </div>
+          <p class="summary"><span>Most popular articles The five most-read ones: When AI writes almost all code, what happens to software engineering? A year on, human ‘engineering’ still seems important.</span> <span>Inside OpenAI’s agentic software factory .</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>It’s hard to believe that 2026 is soon to be consigned to the history books – what a year it’s been! Looking back, one encounter at the start of the year set the scene for what followed. Early January, I had dinner in London with Peter Steinberger, who was showing off his personal “Clawd” agent that he’d connected to services like WhatsApp, email, and his computer. At the time, he expected his project to be huge because some “normie” friends had maxed out their $200 Max subscriptions on the agent in a matter of days, despite not having used AI before. Just a few days later, there was “Claw-mania”; soon afterwards Peter joined OpenAI and the project was renamed “OpenClaw”. Looking back, this event it sums up the biggest thing that hit the tech industry this year: agents that turned out to be more capable than many predicted. In this final article of 2026, I reflect on the past 12 months and suggest some articles and podcast episodes from The Pragmatic Engineer which captured the changes as they unfolded: Most popular articles. My piece published in January about what happens when AI writes all the code, Meta destroying its engineering organization, a look inside OpenAI’s software factory, and more. The podcast. Standout tech experts appeared on the Pragmatic Engineer podcast, such as Boris Cherny, Tibo Sottiaux, Peter Steinberger, Martin Kleppmann, Charity Majors, and Dax Raad. We also heard from industry legends like Anders Hejlsberg, Grady Booch, Kent Beck, and exceptional engineers like Alice Ryhl, Hillel Wayne, Mai-Lan Tomsen Bukovec, and many others. And there was also Satya Nadella . The tech industry in 2026. Agents became more capable and forced engineering practices to change, spending on AI became a massive topic and a headache for engineering leaders, politics got involved in AI – and therefore with software engineering, too – infrastructure assumptions were shaken when AWS permanently lost data, there was a CPU shortage in the cloud, and more. Five years of The Pragmatic Engineer. The first-ever The Pragmatic Summit took place in February in San Francisco – (the next one coming up in February 2027) – more than 100 readers took part in our essay challenge about how the tech industry is changing, Jessica and Ivan joined the Pragmatic Engineer team, plus details of our plans for the next year. Before we get into it: I’d like to say an enormous thank you for reading, listening to, watching, and sharing The Pragmatic Engineer during 2026! 1. Most popular articles The five most-read ones: When AI writes almost all code, what happens to software engineering? This is obviously a pertinent topic for anyone employed in software development, and this year dawned with the realization for many of us that AI agents had become as good at writing code – or better – than human professionals. I built side projects during last year’s winter break and had to (grudgingly) admit that writing code by hand would soon be pointless; the big question was what that meant for software engineering. A year on, human ‘engineering’ still seems important. All things considered, it’s no surprise this article was the most-read for 2026, even though it was published back in January. Why is Meta destroying its engineering organization? Between April and late summer, Meta’s leadership executed a series of bizarre-looking moves, declaring war on its own engineering org with layoffs when the business was in its best-ever shape, the forced reassignment of 20-30% of engineers to AI training, and chronic underfunding of critical infrastructure teams that led to the social media giant’s most embarrassing outage of all time , and a self-inflicted wave of resignations . Inside OpenAI’s agentic software factory . A deepdive into how Codex took over OpenAI, how the frontier lab builds its agentic software factory, and the engineering challenges that come with a billion users. Details from inside the company. Are AI agents actually slowing us down? The first part of this year saw regressions and outages which might have been related to over-eager AI usage, including at Anthropic, Amazon, and most of Big Tech. This article generated a lot of discussion and reactions during 2026. How Codex is built. A deepdive into how OpenAI’s Codex team builds its coding agent, how engineers use it, and what it could mean for the future of software engineering. My personal favorites: What’s a software factory, anyway? The term “software factory” feels like a defining phrase of the last few months, but is an elusive concept. The term doesn’t look like it’ll vanish any time soon, so we explored what it is – and what it’s not. State of the tech industry in 2026 . My snapshot of how the industry changed and what’s still the same, like the importance of teams, planning, and non-engineers not shipping to production at most places. How software engineering is changing: a tale of two eras . The winner of The Pragmatic Engineer Essay Challenge, Neil Kakkar, shared his thoughts and some hard data about how he shipped nearly 10x more to production this year. The London-based engineer also dug into the challenges of being more productive. Inference engineering for software engineers. Inference engineering may become part of the “full stack software engineer toolset,” so it’s worth familiarizing ourselves with concepts, tradeoffs and current practices. Software engineering at a proprietary trading company: Optiver . Optiver has no venture funding and has no external customers, which makes its business model very different to that of most VC-funded or B2B or B2C companies. I find it interesting to understand how software engineering is done inside such places: Optiver builds custom hardware and software for their needs, and have seen the same “AI inflection point” with Opus 4.5 as the rest of the industry. What’s happening with code reviews? The reviewing of code seems to be fading out across the industry because humans can’t keep up with the sheer volume of AI-generated code. There’s no one solution, but it forces us to answer the questions: why exactly did we do code reviews, and can the benefits of reviewing code be achieved without actually doing it? 2. The podcast 2026 was the second full year of the podcast, and there’s been no shortage of interesting conversations with software engineers and hands-on engineering leaders. The most popular episodes: Building Claude Code with Boris Cherny. The story and engineering decisions behind Claude Code. The creator of Clawd: “I ship code I don’t read” with Peter Steinberger. How agents completely changed how Peter builds software, versus when he built PSPDFkit. Software engineering after code becomes cheap with Satya Nadella. Microsoft’s CEO talked about what the next generation of software engineering might look like, and why every company should build its own software factory. DHH’s new way of writing code . David Heinemeier Hansson went from being an AI skeptic to embracing writing software with agents this year. Designing Data-intensive Applications with Martin Kleppmann. Distributed systems and the engineering fundamentals behind them. AI Skills with Matt Pocock . The creator of the grill-me skill and other popular agent skills on why engineering fundamentals are becoming more important. The third golden age of software engineering – thanks to AI , with Grady Booch. The software engineering legend said that change on the scale of what’s happened in 2026 has been seen in tech at least twice before – and also felt existential for programmers at the time. Building Pi, and what makes self-modifying software so fascinating. Why a self-modifying agent harness could be an interesting, new primitive in our toolset. Building OpenCode with Dax Raad. The engineering decisions behind the leading open-source coding harness. How Anthropic builds software in 2026 with Katelyn Lesse. Details about the API rewrite from Python to Rust, and how code reviews and oncall work at the frontier AI lab. This year also featured many episodes containing never-before-shared details from industry leaders and legends who rarely talk in so much detail. Thanks to everyone who appeared on the podcast! Here are a few more episodes worth checking out: TypeScript, C# and Turbo Pascal with Anders Hejlsberg Kubernetes and retiring at the top with Kelsey Hightower Building Codex with Tibo Sottiaux The programming language after Kotlin with the creator of Kotlin, Andrey Breslav The revised rules of engineering management with Will Larson. From IDEs to AI Agents with Steve Yegge Stop being sceptical about AI with Charity Majors Scaling Uber with Thuan Pham, Uber’s first CTO How AWS S3 is built with Mai-Lan Tomsen Bukovec, who has been running AWS S3 for more than a decade How Kent Beck shapes the software engineering industry . This is the first time Kent discusses his own story in as much detail Context engineering with Dex Horthy Building resilient systems with Sam Newman Why Rust is different with Alice Ryhl Formal methods with Hillel Wayne And episodes with Mitchell Hashimoto , Angie Jones , Casey Muratori , Jean Lee (WhatsApp engineer #19), NeetCode , Addy Osmani , Maggie Appleton , Titus Winters , Maude Lemaire , Peter Mattis (CockroachDB), Robert Erez (Octopus Deploy), Jake Cooper (Railway), Uday Kiran Medisetty (Uber,) Harjot Gill (CodeRabbit), the Ramp team … and the first-ever podcast AMA One very memorable episode of the year was the one with Satya Nadella . I worked at Microsoft as an SDE 2 in 2014 when Satya became the CEO – and there was something like 7 levels of management between me and Satya. Also, despite spending two years inside Microsoft, I never travelled to the HQ in Redmond; I was based in London at the time. And so this podcast was both my first time inside Microsoft’s HQ, and my first in-person interaction with Satya – who is one of the very few Big Tech CEOs who started his career as a software engineer, as an employee. As with all podcasts, nothing was off limits and I asked what I really wanted – including on Microsoft’s voluntary exit offers (VEO) and how VS Code was blindsided by Claude Code. Find all episodes on The Pragmatic Engineer podcast page . The tech industry in 2026 I don’t personally recall a year when the industry changed so much in just twelve months. As 2026 comes to a close, most of us no longer manually type out code, code reviews are increasingly optional, and we’re building new infrastructure pieces in our own “software factories” for code generation, validation, bugfixing, deployments, and monitoring. It also feels to me like there are not any established best practices for this new type of engineering – yet! Throughout it all, we kept track of things week-by-week in The Pulse . Here are a few trends we covered right when they began to emerge this year: Much more capable agents disrupt engineering practices. In January, companies experimenting with long-running agents was a new trend, and from the summer we saw AI-driven migrations speed up with things like Bun’s rapid rewrite from Zig to Rust , and migrations at Asana, Airbnb, and Uber . Fast-forward to December, and we’re covering how companies like Ramp and Stripe enable non-engineers to build internal tools , and engineering orgs building software factories. AI costs: one of the hottest topics. In April, we covered ‘tokenmaxxing’ as a weird emerging trend that turned out to be extremely short-lived, mainly because token spend broke budgets and frustrated CFOs across the industry. In May, we reported on several companies wanting to slash their token spending , and by September several tech companies were moving to open models in order to dramatically reduce AI spending . The FDE role is more in demand, while iOS/Android/frontend roles shrink. This year, we’ve kept tabs on the ever-growing demand for Forward Deployed Engineers (FDEs). In March, we touched on why the job triggers eye rolls among experienced engineers, and also how FDE job listings increased fourfold year-on-year . We first covered the FDE role in 2025 and predicted it would be in demand by employers. At the same time, demand for specialized native iOS, Android, and frontend engineering roles went on a steady decline this year. This looks likely to continue since AI allows engineers to become “full stack” much more easily. Politics gets very interested in AI . In June, the US government issued an export-control order that effectively suspended Anthropic’s Fable model. This served as a reminder of the control the US government has over frontier AI, given that most leading AI companies are US-based. As the year ends, we’re seeing Anthropic and Microsoft lobbying to ban open models while US lawmakers turn up the heat with the TRACE and SAFE AI bills. It also seems the US government played a role in the resignation and subsequent reinstatement of NVIDIA CEO, Jensen Huang. Decades-old infra conventions must be revisited. Long-standing assumptions about the reliability of cloud regions were shaken in March, when a drone strike took down AWS’s Dubai and Bahrain regions and caused brief global outages at places like Vercel and for banking services. In September, AWS informed customers that data inside the Bahrain (me-south-1) region was permanently lost. This was a first in the history of AWS. There’s also a GPU shortage, and recently a CPU shortage at cloud providers, too. Software security becomes a major issue. In January, open source maintainers were starting to be overwhelmed by AI-generated security reports , and by October, security breaches were so common that it was probably time to rethink software security . We covered the lessons of Railway’s detailed security incident postmortem , and those of a two-week-long attack on Perplexity . IBM/HashiCorp also suffered a week-long outage due to a security breach. How we get better at preventing, detecting, and mitigating security breaches will without doubt be a focus in 2027, as such incidents continue or even intensify. Five years of The Pragmatic Engineer It’s been a busy year for our team, with plenty happening beyond the newsletters and podcast: The Pragmatic Summit: In February, I hosted the inaugural Pragmatic Summit in San Francisco. The one-day event exceeded my personal expectations, and it was great to hear 500 attendees say similar. As a result of this amazing feedback, the Summit will return next February ! The format remains the same: a 500-person event with expert speakers who do the type of work we cover in the newsletter and podcast. Check out sessions from 2026’s Pragmatic Summit ; a big thank you to all speakers and attendees for making the event the success it was. TPE Survey: impact of AI on software engineers. Early this year, more than 900 readers shared in-depth details about how you use AI tools. We surveyed key trends in AI usage , AI tooling choices , and the impact of AI on software engineers . Next year, we’re planning to run a la</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">6</div>
+        <div class="article-content">
+          <h2><a href="https://simonwillison.net/2026/Dec/23/boris-cherny/" target="_blank">Quoting Boris Cherny</a></h2>
+          <div class="meta">
+            <span class="source">simon-willison</span>
+            <span class="date">Dec 23, 2026 &middot; 10:29 UTC</span>
+          </div>
+          <p class="summary"><span>When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic.</span> <span>Today it’s nearly 100% , and I haven’t written a line by hand in over a year.</span> <span>[...] When I started the Claude Code team, we built six-month roadmaps to plot the course for where the product is going.</span> <span>Our first roadmap took 4-6 months to complete; the one after took 2-3 months; then one month; we have since given up on long-term roadmapping, and instead focus on improving our process for iterating and figuring out what to build next.</span> <span>— Boris Cherny , We are entering the software singularity Tags: coding-agents , anthropic , claude , generative-ai , boris-cherny , ai , llms , ai-assisted-programming</span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">7</div>
+        <div class="article-content">
+          <h2><a href="https://simonwillison.net/2026/Dec/22/datasette-export-database/" target="_blank">datasette-export-database 0.3a3</a></h2>
+          <div class="meta">
+            <span class="source">simon-willison</span>
+            <span class="date">Dec 22, 2026 &middot; 23:57 UTC</span>
+          </div>
+          <p class="summary"><span>Release: datasette-export-database 0.3a3 Fixed a bug where exporting a database with a malicious filename could trigger code execution.</span> <span>#8 Spotted by Claude Opus 5.6 while I was integrating this plugin into another project.</span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">8</div>
+        <div class="article-content">
+          <h2><a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank">Bringing real-time security oversight to AI agents</a></h2>
+          <div class="meta">
+            <span class="source">deepmind</span>
+            <span class="date">Dec 22, 2026 &middot; 14:02 UTC</span>
+          </div>
+          <p class="summary"><span>December 21, 2026 Responsibility &amp; Safety Bringing real-time security oversight to AI agents Pushmeet Kohli and Raluca Ada Popa Read the technical paper Share Securing agent actions by combining AI reasoning, classic security rules, and Google security ecosystem tools Unlike traditional chatbots, autonomous AI agents take real actions—running commands, reading external content, and accessing files across multi-step workflows.</span> <span>That’s why today we’re sharing an early assessment of Google DeepMind’s built-in security oversight agent, along with a technical white paper that describes how it defends against prompt injection attacks.</span> <span>Working alongside Google DeepMind’s existing model-level and system-level safeguards, our security oversight agent is an active defense that governs what an autonomous agent does before it acts—inspecting real actions across multi-step workflows rather than just checking prompts and outputs.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 21, 2026 Responsibility &amp; Safety Bringing real-time security oversight to AI agents Pushmeet Kohli and Raluca Ada Popa Read the technical paper Share Securing agent actions by combining AI reasoning, classic security rules, and Google security ecosystem tools Unlike traditional chatbots, autonomous AI agents take real actions—running commands, reading external content, and accessing files across multi-step workflows. That creates a new attack surface: adversaries can hide malicious instructions inside ordinary content an agent encounters, such as a web page, document, or code repository, tricking it into misusing its own permissions to exfiltrate data or run unauthorized code. Because static security rules struggle with open-ended tasks and standalone AI monitors can themselves be fooled, defending agents calls for a hybrid approach—pairing rule-based code and security tools with selective AI reasoning. That’s why today we’re sharing an early assessment of Google DeepMind’s built-in security oversight agent, along with a technical white paper that describes how it defends against prompt injection attacks. Working alongside Google DeepMind’s existing model-level and system-level safeguards, our security oversight agent is an active defense that governs what an autonomous agent does before it acts—inspecting real actions across multi-step workflows rather than just checking prompts and outputs. Routine work passes silently, detected threats are designed to be blocked automatically, and high-stakes moves—like sending data to an unfamiliar site or deleting unsaved work—are designed to pause for approval or stop outright. It already protects tens of millions of live internal developer actions at Google, and we’ve begun an initial rollout for individuals in Google Antigravity’s Auto mode —starting with key actions like running commands and accessing web links—as well as for code execution in the Gemini app. Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: 4x fewer attacks than a purely AI-based monitor: When an adversarial agent targeted the system directly using an external open-source attack framework, attacks went through 4x less often than with a purely AI-based monitor. Nearly 3x fewer attacks in third-party testing: In Gray Swan AI evaluations on an agent using Gemini 3.8 Flash, pairing it with existing safeguards cut successful prompt injection attacks by nearly 3x compared to those safeguards alone. Increased resilience to automated red-teaming attacks: In tests based on our recent red-teaming research —where coordinated groups of AI agents collaborate to craft indirect prompt injection attacks—it cut successful attacks against an agent in half. Low interruption in live workflows: While helping catch attacks, the system lets nearly 99% of actions across Google’s live internal workflows pass without interruption. Advancing a key component of our defense-in-depth stack Even before introducing this security oversight agent, Google had already built a range of defense-in-depth protections for AI agents, guided by our AI Control Roadmap. Across our agentic systems, those layers include model-level safeguards, AI-based monitoring across multiple layers, isolation and sandboxing, data loss prevention policies, and identity and access controls—tailored to each product&#x27;s architecture. This work advances one specific layer of that stack. As the results above show, it strengthens our ability to help detect and block risky agent actions while reducing unnecessary interruptions—bringing us closer to autonomous agents people can rely on safely while keeping humans in control. How it works: a hybrid, execution-time defense Fixed security rules handle well-defined risks clearly but struggle with open-ended actions; standalone AI monitors reason more flexibly, yet can still make mistakes, lose context on long tasks, or get misled by hidden instructions. The key advance behind our security oversight agent is to invoke AI selectively. Rather than delegating end-to-end security decisions to a single, monolithic AI monitor, it invokes AI for targeted tasks when needed and makes the majority of decisions in code—making those decisions more reliable and harder to evade. As needed, our security oversight agent also calls out to constantly updated Google tools like Open Source Insights to help block known malicious code before it runs. It can also track where files and data come from within a session to help catch multi-step attacks—and helps guard against everyday mistakes like accidentally deleting project files or running a hard-to-reverse command. Together, these checks make up the broader security oversight agent—evaluated end to end in our testing, and rolling out gradually across select internal and external products. What’s next No single safeguard stops every attack, and strengthening these defenses remains an active area of research. We’ll continue expanding security oversight gradually across Google Antigravity and the Gemini app—stay tuned for more to come. Read the full architecture, benchmark results, and open research questions in our white paper. Acknowledgements This work was co-led by Laurent Simon, Krishnamurthy (Dj) Dvijotham, and Kamalika Chaudhuri. We acknowledge the core security oversight agent team—Niklas Lauffer, Shuo Li, Julien Piet, Mayank Rathee, Francesco Pinto, Pramod Kaushik Mudrakarta, and Ruben Brunk—and thank Jen Ozmen, Lesly Miculicich, Long T Le, and Patrick Kon for their key contributions. We are also grateful to our product and engineering partners Michael Li, Rahul Sridhar, Nihal Balani, and Youssef Khalil for their collaboration. This project was sponsored and advised by Pushmeet Kohli, Raluca Ada Popa, and Four Flynn. Related posts Securing the future of AI agents June 2026 Responsibility &amp; Safety Learn more Advancing Gemini&#x27;s security safeguards May 2025 Responsibility &amp; Safety Learn more</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">9</div>
+        <div class="article-content">
+          <h2><a href="https://simonwillison.net/2026/Dec/21/artificial-analysis/" target="_blank">Quoting Artificial Analysis</a></h2>
+          <div class="meta">
+            <span class="source">simon-willison</span>
+            <span class="date">Dec 21, 2026 &middot; 23:59 UTC</span>
+          </div>
+          <p class="summary"><span>Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the previous top-scorer Fable 5.2 and up 10 points from Opus 5.5.</span> <span>It is strong at every effort level: Opus 5.6 (low) scores higher than Opus 5.5 (max) (59 vs.</span> <span>55).</span> <span>— Artificial Analysis Tags: anthropic , claude , artificial-analysis , llm-pricing , generative-ai , ai , llms</span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">10</div>
+        <div class="article-content">
+          <h2><a href="https://www.lennysnewsletter.com/p/how-i-ai-opus-56-and-sonnet-56-review" target="_blank">🎙️ How I AI: Opus 5.6 &amp; Sonnet 5.6 review: Great code, terrible taste</a></h2>
+          <div class="meta">
+            <span class="source">lennys-newsletter</span>
+            <span class="date">Dec 21, 2026 &middot; 21:09 UTC</span>
+          </div>
+          <p class="summary"><span>How I AI 🎙️ How I AI: Opus 5.6 &amp; Sonnet 5.6 review: Great code, terrible taste Your weekly listens from How I AI, part of the Lenny’s Podcast Network Lenny Rachitsky Dec 21, 2026 If you’re enjoying these episodes, reply and let me know what you’d love to learn more about: AI workflows, hiring, growth, product strategy—anything.</span> <span>Catch you next week, Lenny P.S.</span> <span>Want every new episode delivered the moment it drops?</span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">11</div>
+        <div class="article-content">
+          <h2><a href="https://www.lennysnewsletter.com/p/opus-56-sonnet-great-code-bad-ideas" target="_blank">My honest Opus 5.6 and Sonnet 5.6 review</a></h2>
+          <div class="meta">
+            <span class="source">lennys-newsletter</span>
+            <span class="date">Dec 21, 2026 &middot; 20:38 UTC</span>
+          </div>
+          <p class="summary"><span>orest Opus 5.6 &amp; Sonnet 5.6 Sponsor: Exa The short verdict &amp; the taste gap What I gave each model Benchmarks, 3D CAD &amp; Anthropic safeguards Opus 5.6 review: spikiest model yet Demo: my own Devin (Shopfloor) Demo: Homeroom (local agent orchestrator) Demo: Santa live 3D mission control Sponsor: GiveDirectly Demo: Ice &amp; Dust 3D racing Demo: Ninety North &amp; World of Wrapcraft Opus wrap-up: billing, typed.page Mac &amp; AI platform ChatPRD redesign, good snow vs.</span> <span>bad fire &amp; rejections Sonnet 5.6 review: tactical workhorse Prompting playbook &amp; overnight budget strategy Which model to use, pricing &amp; 2x usage bonus One more thing: Claude 3D Builds &amp; outro Subscribe to How I AI Public demos built<ul><li>Santa’s Midnight Route (live 3D Santa tracker with satellites, flights, and city trivia): <a href="https://santa-midnight-route.vercel.app/" target="_blank" rel="noopener">https://santa-midnight-route.vercel.app/</a></li><li>typed.page (3D typewriter writing app with letter sending): <a href="https://typed.page/" target="_blank" rel="noopener">https://typed.page/</a></li><li>World of Wrapcraft (North Pole co-op RPG, Claude artifact): <a href="https://claude.ai/artifact/NvzLa3GUU8ypym2zpsfihy" target="_blank" rel="noopener">https://claude.ai/artifact/NvzLa3GUU8ypym2zpsfihy</a></li><li>Ninety North (live isometric North Pole village, Claude artifact): <a href="https://claude.ai/artifact/Y7dmRLJcs1tS1N7k4SgYcb" target="_blank" rel="noopener">https://claude.ai/artifact/Y7dmRLJcs1tS1N7k4SgYcb</a></li><li>Ice and Dust Racing (3D racing game with car painting and custom tracks, Claude artifact): <a href="https://claude.ai/artifact/VAQUqG3V3KNbwugRPRb9ST" target="_blank" rel="noopener">https://claude.ai/artifact/VAQUqG3V3KNbwugRPRb9ST</a></li><li>Claude Opus 5.6 &amp; Claude Sonnet 5.6: <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6</a></li><li>Claude Opus 5.6 &amp; Sonnet 5.6 system card (safeguards &amp; evals): <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" target="_blank" rel="noopener">https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card</a></li><li>Claude (web app &amp; 3D Builds): <a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai/</a></li><li>Claude Code: <a href="https://claude.ai/code" target="_blank" rel="noopener">https://claude.ai/code</a></li><li>OpenAI GPT-6.3 Astra: <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">https://openai.com/index/introducing-gpt-6-3-astra/</a></li><li>OpenAI Codex: <a href="https://openai.com/codex/" target="_blank" rel="noopener">https://openai.com/codex/</a></li><li>Google Gemini 4 Neon: <a href="https://aistudio.google.com/docs/models/gemini-4-neon" target="_blank" rel="noopener">https://aistudio.google.com/docs/models/gemini-4-neon</a></li><li>Vercel Sandbox: <a href="https://vercel.com/docs/sandbox" target="_blank" rel="noopener">https://vercel.com/docs/sandbox</a></li><li>Devin (Cognition): <a href="https://devin.ai/" target="_blank" rel="noopener">https://devin.ai/</a> Other</li><li>Small SF by Ari Dutilh (inspiration for Ninety North): <a href="https://smallsf.com/" target="_blank" rel="noopener">https://smallsf.com/</a></li><li>LOG OFF (Claire’s cozy ambient YouTube channel): <a href="https://www.youtube.com/@logoffstudios" target="_blank" rel="noopener">https://www.youtube.com/@logoffstudios</a></li><li>Previous How I AI episode - I Hated GPT-6.2.</span> <span>GPT-6.3 Astra Changed My Mind.: <a href="https://www.youtube.com/watch?v=L5Hz5RimWWY" target="_blank" rel="noopener">https://www.youtube.com/watch?v=L5Hz5RimWWY</a></li><li>Previous How I AI episode - Gemini 4 Neon beat GPT-6.2 and Claude in my 25-task AI benchmark: <a href="https://www.youtube.com/watch?v=HnUtw3IWT3k" target="_blank" rel="noopener">https://www.youtube.com/watch?v=HnUtw3IWT3k</a></li><li>Previous How I AI episode - 5 AI video workflows I actually use: <a href="https://www.youtube.com/watch?v=7DID1W1d7Pc" target="_blank" rel="noopener">https://www.youtube.com/watch?v=7DID1W1d7Pc</a></li></ul></span></p>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">12</div>
+        <div class="article-content">
+          <h2><a href="https://latent.space/p/yc-ai/" target="_blank">How Y Combinator Reinvented Itself for AI — Jared Friedman | Forward Deployed</a></h2>
+          <div class="meta">
+            <span class="source">latent-space</span>
+            <span class="date">Dec 21, 2026 &middot; 16:00 UTC</span>
+          </div>
+          <p class="summary"><span>We love this episode because it tells the story of Y Combinator’s controversial AI-native reinvention from the inside.</span> <span>Jared Friedman (YC partner, @snowmaker) explains how AI coding changed YC itself and what that means for the next generation of founders.</span> <span>Why YC’s codebase blew past 4 million lines How Bookface evolved into a suite of software for founders Most YC partners are writing code again YC becoming an early customer of its own startups Building AI avatars of YC partners GPU access for YC startups and data centers in space How founders can go from zero to $2M ARR during a YC batch Why founders can now pivot several times in one batch Hard tech’s growing share of YC startups Chapters 0:00 Cold open 0:48 Introducing Jared Friedman 1:45 The viral YC codebase chart 4:49 How YC built its internal software 6:03 Inside Bookface 12:43 Software tools for founders 17:28 YC partners writing code 20:57 YC as a customer 24:38 AI avatars of YC partners 36:37 GPU access 43:19 StarCloud 46:10 AI-native startup batches 49:11 Faster pivots 57:48 Agent Phone 1:01:46 Hard tech’s rise Jared Friedman · Y Combinator Thanks for reading Stay a little ahead of the curve.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>Play video The latest Forward Deployed podcast, hosted by Basil Chatha. We love this episode because it tells the story of Y Combinator’s controversial AI-native reinvention from the inside. Jared Friedman (YC partner, @snowmaker) explains how AI coding changed YC itself and what that means for the next generation of founders. Watch the full conversation on YouTube. Why YC’s codebase blew past 4 million lines How Bookface evolved into a suite of software for founders Most YC partners are writing code again YC becoming an early customer of its own startups Building AI avatars of YC partners GPU access for YC startups and data centers in space How founders can go from zero to $2M ARR during a YC batch Why founders can now pivot several times in one batch Hard tech’s growing share of YC startups Chapters 0:00 Cold open 0:48 Introducing Jared Friedman 1:45 The viral YC codebase chart 4:49 How YC built its internal software 6:03 Inside Bookface 12:43 Software tools for founders 17:28 YC partners writing code 20:57 YC as a customer 24:38 AI avatars of YC partners 36:37 GPU access 43:19 StarCloud 46:10 AI-native startup batches 49:11 Faster pivots 57:48 Agent Phone 1:01:46 Hard tech’s rise Jared Friedman · Y Combinator Thanks for reading Stay a little ahead of the curve. Fresh ideas, original reporting, and deep conversations in your inbox. Subscribe to Latent Space</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">13</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra" target="_blank">Hebbia gets the right answer in 40% fewer steps with GPT-6.3</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 21, 2026 &middot; 00:00 UTC</span>
+          </div>
+          <p class="summary"><span>December 21, 2026 Startup Hebbia gets the right answer in 40% fewer steps with GPT‑6.3 With GPT‑6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.</span> <span>Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API Hebbia ⁠ (opens in a new window) builds AI agents for mergers and acquisitions.</span> <span>For Andoni Tsougarakis, Hebbia’s Head of Go-to-Market Strategy, one advantage of GPT‑6.3 Astra ⁠ is that investors can reach a verifiable answer in fewer steps.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 21, 2026 Startup Hebbia gets the right answer in 40% fewer steps with GPT‑6.3 With GPT‑6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean. Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API Hebbia ⁠ (opens in a new window) builds AI agents for mergers and acquisitions. Bankers, investors, consultants and lawyers use Hebbia to analyze financial statements, review contracts, and trace each answer back to sourced citations. For Andoni Tsougarakis, Hebbia’s Head of Go-to-Market Strategy, one advantage of GPT‑6.3 Astra ⁠ is that investors can reach a verifiable answer in fewer steps. In Hebbia’s tests, earlier OpenAI models typically took nine steps to complete certain financial analyses. GPT‑6.3 Astra took about five. “GPT-6.3 Astra was more decisive and required fewer turns to arrive at the right answers.” —Andoni Tsougarakis, Head of Go-to-Market Strategy, Hebbia How GPT‑6.3 Astra works across documents Andoni spent years in investment banking and asset management before joining Hebbia’s founding team. He says GPT‑6.3 Astra is particularly good at applying a definition from one document to figures in another, such as a loan agreement’s definition of leverage applied to numbers from a borrower’s financial reporting. Hebbia’s own machine learning models parse complex documents, identify relevant passages and figures, and pass them to GPT‑6.3 Astra. Andoni says Hebbia can now give the model more source material and ask increasingly complex questions while maintaining the quality of its answers. Tracking loan covenants and amendments with GPT‑6.3 Astra During a portfolio review, an asset manager asked Hebbia, “How much covenant headroom is left?” The investor wanted to know how close a borrower had come to a limit in its loan agreement. The challenge was figuring out how later amendments changed the calculation. Hebbia read the agreement, its amendments, and the latest quarterly compliance package and cited the passages that defined leverage and interest coverage. GPT‑6.3 Astra then recalculated the borrower’s leverage ratios under the amended terms, showing how its debt compared with its earnings. GPT‑6.3 Astra pinpointed “the exact quarter where the cushion got thin,” Andoni says. The investor could go straight to that quarter and check the math against the terms of the loan. With GPT‑6.3 Astra, Hebbia helps investors spend less time piecing together the numbers and more time weighing what they mean for a deal. OpenAI &lt;3 startups Join the community Start building (opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Keep reading View all At CodeRabbit, a designer turns ideas into software with Codex Dec 14, 2026 Ollive AI keeps agents in check with the Decisions API and Codex Dec 14, 2026 Perplexity builds and secures AI search with Codex and Daybreak Dec 8, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">14</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/index/faster-inference-with-etched" target="_blank">From better models to faster inference with Etched</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 18, 2026 &middot; 00:00 UTC</span>
+          </div>
+          <p class="summary"><span>OpenAI and Etched collaborated to demonstrate how our models can dramatically accelerate this process, automatically developing and optimizing inference software for an architecture absent from the models’ training data in a matter of hours.</span> <span>Given documentation for Etched’s programming model and architecture, our models created a numerically accurate Kimi-K3 Gated MLA kernel and optimized it to 97% of roofline in 28 hours .</span> <span>OpenAI models were also able to improve inference performance of already optimized models like Kimi-K3-2.8T and DeepSeek-V3.1 on Etched hardware, across both prefill and decode.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 18, 2026 From better models to faster inference with Etched Developing and optimizing kernels for new silicon has traditionally required a deep understanding of the target hardware and painstaking kernel engineering. OpenAI and Etched collaborated to demonstrate how our models can dramatically accelerate this process, automatically developing and optimizing inference software for an architecture absent from the models’ training data in a matter of hours. Given documentation for Etched’s programming model and architecture, our models created a numerically accurate Kimi-K3 Gated MLA kernel and optimized it to 97% of roofline in 28 hours . OpenAI models were also able to improve inference performance of already optimized models like Kimi-K3-2.8T and DeepSeek-V3.1 on Etched hardware, across both prefill and decode. These early results demonstrate the potential of our models to generalize across heterogeneous compute platforms. Reaching near-roofline performance from scratch Our models can develop software for newly supported models much faster than engineers can alone. Given documentation for Etched’s programming model and architecture, our models created a numerically accurate Gated MLA kernel and optimized it to 97% of roofline in 28 hours . Roofline estimates the performance ceiling for a workload given the hardware’s compute and memory-bandwidth limits. This demonstrates how our models can accelerate development on new hardware, achieving in hours and days what historically has taken teams weeks and months. Optimizing for unfamiliar hardware Etched’s architecture and programming environment were not included in our models’ training data. Starting from a Kimi-K3 implementation already optimized by both expert kernel engineers and AI agents, our models increased prefill throughput per chip by 14.2% in 30 hours . Strong prefill performance is key for modern inference workloads, which process increasingly long context lengths and prompt sizes. The optimized version produced nearly identical outputs to the original, scoring above 0.999 on cosine similarity. After prefill comes decode, the phase of inference where a model generates an output to return to the user. For DeepSeek-V3.1 671B, we improved decode performance across concurrencies C=1 (27%), C=16 (49%), and C=256 (116%) . The approach generalized well to different classes of kernels within the model. For the Kimi KDA Decode kernel at concurrency 8, we saw a 21.25% improvement over the engineer-optimized baseline. These results show the models applying optimization techniques to hardware outside their training data, using measured feedback to discover which changes work. Model capabilities continue to improve with generalization across heterogeneous compute platforms being an important new skill. We’re excited to continue collaborating with Etched to unlock the best possible performance on their first-gen system as they scale into mass production. Author OpenAI Keep reading Animating worlds Research Dec 23, 2026 A Sonnet for Another Machine Safety and Alignment Dec 23, 2026 ChatGPT for Financial Services Product Dec 22, 2026</p></div></details>
+        </div>
+      </article>
+      <article>
+        <div class="article-number">15</div>
+        <div class="article-content">
+          <h2><a href="https://openai.com/index/market-beyond-your-means" target="_blank">Market beyond your means</a></h2>
+          <div class="meta">
+            <span class="source">openai</span>
+            <span class="date">Dec 18, 2026 &middot; 00:00 UTC</span>
+          </div>
+          <p class="summary"><span>Today we’re introducing ChatGPT for Marketing to help teams take on more ambitious work with the they have.</span> <span>When you get started with ChatGPT for Marketing, the plugin helps ChatGPT learn how you run your process.</span> <span>Install the Marketing plugin ⁠ (opens in a new window) To get started, install the Marketing plugin in ChatGPT, connect your tools, and build your brand identity in a marketing Space.</span></p>
+          <details class="expand-content"><summary>Expand full summary</summary><div class="expanded-body"><p>December 18, 2026 Product Market beyond your means ChatGPT for Marketing helps you turn a single idea into an entire campaign, whatever the size of your team. Install the Marketing plugin (opens in a new window) As marketers, we’ve learned to edit our ambition to fit our , often before we’ve even written the brief. Today we’re introducing ChatGPT for Marketing to help teams take on more ambitious work with the they have. The new Marketing plugin connects ChatGPT to the tools you already use and draws on your customer research, brand guidelines, and past campaigns to help you plan, create, and measure your next one. When you get started with ChatGPT for Marketing, the plugin helps ChatGPT learn how you run your process. You show ChatGPT where your context lives - guides, templates, design systems, research, and more. Every time you use the Marketing plugin, it pulls in the right context to ensure that all the work you produce is consistent and on brand. How the Marketing plugin helps teams do more Find out what your customers really think See how ChatGPT uses interview from Slack, past projects, and a survey to suggest what to explore and how to reach your audience. What’s stopping [audience] from trying [product]? Compare our customer interviews with recent public reviews. Show me where they disagree and link each finding to its source. Try this in ChatGPT (opens in a new window) Illustrative examples. App access depends on your setup and permissions. Connect your marketing tools to ChatGPT Partner plugins let you bring the tools you already use into ChatGPT, from the first question you ask about your audience to the results you review after launch. Gather brand guidelines and assets. Find the approved product photos in Dropbox, Brandfolder, or SharePoint via WorkIQ, check the voice guide in Notion, or catch up on the changes your team agreed to in Slack. Research customers and markets. Compare what people search for in Ahrefs or Profound with what they tell you in SurveyMonkey. Use Exa or TinyFish to see how competitors answer the same questions. Plan campaigns and write briefs. Start with the launch plan in Asana, Airtable, Hightouch, or monday.com, then turn the brief into a pitch your team can review in Gamma or Beautiful.ai. Design visuals and landing pages. Explore ad concepts in Adobe Creative Cloud, Canva, or Figma. With Replit or Lovable you can mock up the page people see when they click. Create videos, audio, and ads. Explore a new opening shot with Higgsfield or Magnific, cut a shorter version with CapCut, Descript, vidIQ, Adobe Express, or Remotion, or try a different soundtrack with Suno. Manage channels and measure results. Draft emails for ActiveCampaign, Salesforce Marketing Cloud or HubSpot and social posts for Postiz. After launch, compare results with Adobe Customer Journey Analytics and Supermetrics to see which channels brought people back. Explore partner plugins How marketing teams are using ChatGPT 1 of 7 “ Adspirer with ChatGPT has changed how our marketing and Ads team works. Building a campaign used to take about one-two hours; now it takes under ten minutes. The same goes for analysis: instead of logging into each platform and building reports by hand, anyone on the team can ask what is driving conversions and where budget is being wasted, then decide what to do and make the change in the same conversation. That speed means reporting is quick and every campaign manager has in-depth analysis capabilities, so we make better decisions faster because the analysis is always there when we need it. ” “ vidIQ in ChatGPT has quickly become a go-to part of our YouTube workflow at TheStreet. It helps us refine our packaging strategy and better understand what resonates with our audience so we can make smarter decisions to grow our channel. ” “ One of the biggest benefits of ChatGPT for Marketing has been the time it saves our team. We can quickly explore how a concept translates across different ad formats using our own branding, giving us more freedom to experiment with creative directions we might not have otherwise considered or had the time to pursue. ” “ We used ChatGPT for Marketing on a real client brief. It worked with our existing Notion template, followed the client’s brand guidelines and kept the product details accurate as we revised the creative. ” “ The brief, our characters, the voices, the music and the finished ad all come together in ChatGPT, and when we need another language, we ask for it right there. ” “ Dropbox helps us connect content and context in ChatGPT. ” “ We use Descript in ChatGPT to turn focus-group recordings into 90-second summary clips. What used to take hours now takes minutes, and anyone can do it! ” Taboola TheStreet Showpass Webistry TinyTap Stoke NRG You can just make things. Think of the last idea you talked yourself out of. What would you make first? Install the Marketing plugin ⁠ (opens in a new window) To get started, install the Marketing plugin in ChatGPT, connect your tools, and build your brand identity in a marketing Space. Tell ChatGPT where to look for brand guidelines, templates, and past campaigns, then review what it finds and choose what to save for future projects. Availability varies by plan, region, and workspace settings. See the Help Center ⁠ (opens in a new window) for admin controls. ChatGPT 2026 Author OpenAI Keep reading View all ChatGPT is now a partner for your most ambitious work Jul 9, 2026 How workers are unlocking new ways of working Global Affairs Sep 16, 2026 OpenAI and Salesforce expand their partnership Company Dec 2, 2026</p></div></details>
+        </div>
+      </article>
+  </main>
+
+  <footer>
+    <div class="stats">
+      <span>Curated 15 of 208</span>
+      <span>&middot;</span>
+      <span>18/21 sources</span>
+    </div>
+    <div>Generated by AI Daily Digest</div>
+  </footer>
+
+</div>
+</body>
+</html>
